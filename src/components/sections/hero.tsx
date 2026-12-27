@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Download, Mail, Sparkles } from "lucide-react";
 import { SiGithub, SiLinkedin, SiMedium } from "react-icons/si";
 import { Button } from "@/components/ui/button";
@@ -14,16 +14,11 @@ const quickSocials = [
 ];
 
 export function Hero() {
-    const prefersReducedMotion = useReducedMotion();
-
-    const itemMotion = (delay: number) =>
-        prefersReducedMotion
-            ? {}
-            : {
-                  initial: { opacity: 0, y: 14 },
-                  animate: { opacity: 1, y: 0 },
-                  transition: { type: "spring" as const, bounce: 0, duration: 0.5, delay }
-              };
+    const itemMotion = (delay: number) => ({
+        initial: { opacity: 0, y: 14 },
+        animate: { opacity: 1, y: 0 },
+        transition: { type: "spring" as const, bounce: 0, duration: 0.5, delay }
+    });
 
     return (
         <section id="home" className="relative flex min-h-[90vh] items-center pt-24 pb-16">
@@ -137,7 +132,7 @@ export function Hero() {
                             />
 
                             <motion.div
-                                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                                whileHover={{ y: -4 }}
                                 transition={{ type: "spring", bounce: 0, duration: 0.35 }}
                                 className="relative rounded-3xl border border-border bg-surface p-2.5 shadow-lg"
                             >

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
     ChevronLeft,
     ChevronRight,
@@ -196,7 +196,6 @@ export function Project() {
         images: string[];
         index: number;
     } | null>(null);
-    const prefersReducedMotion = useReducedMotion();
 
     const filteredProjects =
         activeFilter === "all"
@@ -277,17 +276,9 @@ export function Project() {
                                 <AnimatePresence mode="wait" initial={false}>
                                     <motion.div
                                         key={activeProject.slug}
-                                        initial={
-                                            prefersReducedMotion
-                                                ? { opacity: 0 }
-                                                : { opacity: 0, x: direction > 0 ? 28 : -28 }
-                                        }
+                                        initial={{ opacity: 0, x: direction > 0 ? 28 : -28 }}
                                         animate={{ opacity: 1, x: 0 }}
-                                        exit={
-                                            prefersReducedMotion
-                                                ? { opacity: 0 }
-                                                : { opacity: 0, x: direction > 0 ? -28 : 28 }
-                                        }
+                                        exit={{ opacity: 0, x: direction > 0 ? -28 : 28 }}
                                         transition={{ type: "spring", bounce: 0, duration: 0.32 }}
                                         className="grid items-center gap-7 px-0.5 lg:grid-cols-12 lg:gap-8"
                                     >

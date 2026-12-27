@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 export interface LightboxItem {
@@ -31,7 +31,6 @@ function LightboxContent({
     onClose: () => void;
 }) {
     const [index, setIndex] = useState(initialIndex);
-    const prefersReducedMotion = useReducedMotion();
     const current = items[index] ?? items[0];
 
     const prev = useCallback(() => {
@@ -81,9 +80,9 @@ function LightboxContent({
             />
 
             <motion.div
-                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
+                initial={{ opacity: 0, scale: 0.96, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 6 }}
+                exit={{ opacity: 0, scale: 0.97, y: 6 }}
                 transition={{ type: "spring", bounce: 0, duration: 0.28 }}
                 className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl overscroll-contain"
             >
