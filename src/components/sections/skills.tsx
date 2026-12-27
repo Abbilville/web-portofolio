@@ -109,17 +109,12 @@ export function Skills() {
         <section id="skills" className="border-t border-border/60 py-20 sm:py-24">
             <div className="mx-auto max-w-6xl px-6 lg:px-8">
                 <Reveal>
-                    <div className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                        <div className="max-w-2xl">
-                            <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                                Tech Stack
-                            </h2>
-                            <p className="mt-2.5 text-base text-muted-foreground">
-                                Languages, frameworks, AI tooling, and infrastructure I build with every day.
-                            </p>
-                        </div>
-                        <p className="font-mono text-xs text-muted-foreground">
-                            Hover to pause &amp; inspect
+                    <div className="mb-10 max-w-2xl">
+                        <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                            Tech Stack
+                        </h2>
+                        <p className="mt-2.5 text-base text-muted-foreground">
+                            Languages, frameworks, AI tooling, and infrastructure I build with every day.
                         </p>
                     </div>
                 </Reveal>

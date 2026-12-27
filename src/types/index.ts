@@ -6,13 +6,14 @@ export interface Project {
     image?: string;
     images?: string[];
     slidesUrl?: string;
+    slideThumbnail?: string;
     pdfUrl?: string;
     tags: string[];
     features?: string[];
     liveUrl?: string;
     githubUrl?: string;
     featured?: boolean;
-    category: "ai" | "fullstack" | "web" | "design";
+    category: "systems" | "ai" | "fullstack" | "web" | "design";
     period?: string;
     teamSize?: string;
 }

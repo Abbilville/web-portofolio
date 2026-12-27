@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
     ArrowUpRight,
     Brain,
-    Clock,
     Code2,
     Database,
     MapPin,
@@ -16,34 +14,6 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { personalInfo } from "@/data/personal";
-
-function JakartaClock() {
-    const [timeString, setTimeString] = useState<string>("--:--:--");
-
-    useEffect(() => {
-        const formatJakarta = () => {
-            const formatter = new Intl.DateTimeFormat("en-GB", {
-                timeZone: "Asia/Jakarta",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: false
-            });
-            setTimeString(formatter.format(new Date()));
-        };
-
-        formatJakarta();
-        const interval = window.setInterval(formatJakarta, 1000);
-        return () => window.clearInterval(interval);
-    }, []);
-
-    return (
-        <span className="font-mono text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
-            {timeString}
-            <span className="ml-2 text-xs font-normal text-muted-foreground">WIB</span>
-        </span>
-    );
-}
 
 export function About() {
     return (
@@ -60,35 +30,46 @@ export function About() {
                     </div>
                 </Reveal>
 
-                {/* Varied Asymmetric Bento Grid */}
+                {/* Full-width Bio on top + 3 balanced Bento tiles below */}
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-                    {/* Tile 1: Wide Bio & Engineering Focus (7 cols) */}
-                    <Reveal delay={0.04} className="md:col-span-7">
-                        <SpotlightCard className="h-full">
-                            <div className="flex h-full flex-col justify-between gap-6">
-                                <div>
-                                    <h3 className="text-lg font-semibold text-foreground">
+                    {/* Tile 1: Full-Width Bio & Engineering Focus */}
+                    <Reveal delay={0.04} className="md:col-span-12">
+                        <SpotlightCard>
+                            <div className="flex flex-col gap-6">
+                                <div className="flex flex-wrap items-center justify-between gap-3">
+                                    <h3 className="text-lg font-semibold text-foreground sm:text-xl">
                                         Systems-minded engineer bridging backend &amp; applied AI
                                     </h3>
-                                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-[0.9375rem]">
-                                        {personalInfo.about}
-                                    </p>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground">
+                                            <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                                            Jakarta, Indonesia
+                                        </span>
+                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                                            Open to roles
+                                        </span>
+                                    </div>
                                 </div>
 
-                                <div className="grid gap-2.5 sm:grid-cols-3">
-                                    <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background/60 px-3 py-2.5">
+                                <p className="max-w-4xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                                    {personalInfo.about}
+                                </p>
+
+                                <div className="grid gap-3 sm:grid-cols-3">
+                                    <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background/60 px-3.5 py-2.5">
                                         <Code2 className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                                         <span className="text-xs font-medium text-foreground">
                                             Backend &amp; Systems
                                         </span>
                                     </div>
-                                    <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background/60 px-3 py-2.5">
+                                    <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background/60 px-3.5 py-2.5">
                                         <Brain className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                                         <span className="text-xs font-medium text-foreground">
                                             Production AI &amp; MCP
                                         </span>
                                     </div>
-                                    <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background/60 px-3 py-2.5">
+                                    <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background/60 px-3.5 py-2.5">
                                         <Database className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                                         <span className="text-xs font-medium text-foreground">
                                             Data &amp; Pipelines
@@ -99,38 +80,8 @@ export function About() {
                         </SpotlightCard>
                     </Reveal>
 
-                    {/* Tile 2: Live Jakarta Time & Location (5 cols) */}
-                    <Reveal delay={0.08} className="md:col-span-5">
-                        <SpotlightCard className="h-full">
-                            <div className="flex h-full flex-col justify-between gap-6">
-                                <div className="flex items-center justify-between">
-                                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                                        <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                                        Jakarta, Indonesia
-                                    </span>
-                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                                        Open to roles
-                                    </span>
-                                </div>
-
-                                <div>
-                                    <div className="mb-1.5 flex items-center gap-1.5 text-xs text-muted-foreground">
-                                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                                        <span>Local Time (UTC+7)</span>
-                                    </div>
-                                    <JakartaClock />
-                                </div>
-
-                                <p className="text-xs leading-relaxed text-muted-foreground">
-                                    Available for full-time Software Engineering, Backend, Full-Stack, and AI Engineering opportunities.
-                                </p>
-                            </div>
-                        </SpotlightCard>
-                    </Reveal>
-
-                    {/* Tile 3: Currently Building @ Telkom Indonesia (5 cols) */}
-                    <Reveal delay={0.12} className="md:col-span-5">
+                    {/* Tile 2: Currently Building @ Telkom Indonesia (4 cols) */}
+                    <Reveal delay={0.08} className="md:col-span-4">
                         <SpotlightCard className="h-full">
                             <div className="flex h-full flex-col justify-between gap-4">
                                 <div className="flex items-center justify-between gap-2">
@@ -160,8 +111,8 @@ export function About() {
                         </SpotlightCard>
                     </Reveal>
 
-                    {/* Tile 4: Universitas Indonesia Academic & Teaching (4 cols) */}
-                    <Reveal delay={0.16} className="md:col-span-4">
+                    {/* Tile 3: Universitas Indonesia Academic & Teaching (4 cols) */}
+                    <Reveal delay={0.12} className="md:col-span-4">
                         <SpotlightCard className="h-full">
                             <div className="flex h-full flex-col justify-between gap-4">
                                 <div className="flex items-center justify-between">
@@ -195,8 +146,8 @@ export function About() {
                         </SpotlightCard>
                     </Reveal>
 
-                    {/* Tile 5: Technical Writing on Medium (3 cols) */}
-                    <Reveal delay={0.2} className="md:col-span-3">
+                    {/* Tile 4: Technical Writing on Medium (4 cols) */}
+                    <Reveal delay={0.16} className="md:col-span-4">
                         <a
                             href="https://medium.com/@Abbilville"
                             target="_blank"
@@ -220,12 +171,12 @@ export function About() {
                                             Technical Writing
                                         </h3>
                                         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                                            Engineering notes &amp; system write-ups on Medium.
+                                            Engineering notes, architecture breakdowns, and system write-ups on Medium.
                                         </p>
                                     </div>
 
                                     <span className="font-mono text-[11px] text-accent">
-                                        @Abbilville
+                                        medium.com/@Abbilville
                                     </span>
                                 </div>
                             </SpotlightCard>

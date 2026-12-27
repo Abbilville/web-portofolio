@@ -2,6 +2,40 @@ import { Project } from "@/types/index";
 
 export const projects: Project[] = [
     {
+        slug: "cb-indexer",
+        title: "cb-indexer — Multi-Repo Topology & AST Knowledge Graph",
+        description:
+            "Autonomous microservice topology control plane and real-time AST knowledge graph daemon compiled into a single Go binary with an embedded Next.js + Three.js 3D Galaxy explorer and 11 Model Context Protocol (MCP) tools.",
+        tags: ["Go", "MCP", "Three.js", "Next.js", "SQLite", "Docker"],
+        featured: true,
+        category: "systems",
+        githubUrl: "https://github.com/Abbilville/cb-indexer",
+        period: "2026 – Present",
+        teamSize: "Open-Source Project",
+        images: [
+            "/images/project/cb-indexer/2.png",
+            "/images/project/cb-indexer/1.png"
+        ]
+    },
+    {
+        slug: "learning-fz",
+        title: "LearningFZ — Local-First Backend Study Wiki & Practice Lab",
+        description:
+            "Local-first backend engineering study platform featuring 12 interactive DSA visualizers (Dijkstra, A*, AVL, Heap, Trie), a Monaco coding workbench with a sandboxed local Java runner, FSRS 6.0 spaced repetition, and data-driven mock exams.",
+        tags: ["Next.js", "TypeScript", "Dexie.js", "Monaco Editor", "FSRS", "Go"],
+        featured: true,
+        category: "fullstack",
+        githubUrl: "https://github.com/Abbilville/learning-fz",
+        period: "2026 – Present",
+        teamSize: "Personal Project",
+        images: [
+            "/images/project/learning-fz/1.png",
+            "/images/project/learning-fz/2.png",
+            "/images/project/learning-fz/3.png",
+            "/images/project/learning-fz/4.png"
+        ]
+    },
+    {
         slug: "satellite-cloud-removal-thesis",
         title: "Deep Learning for Cloud Removal in Satellite Imagery",
         description:
@@ -11,6 +45,7 @@ export const projects: Project[] = [
         category: "ai",
         githubUrl: "https://github.com/fathonidf/tugas-akhir-esempeha-jago-nge-skripsi",
         slidesUrl: "https://www.canva.com/design/DAHL99gVVUg/YLKwkXKtrqnMggPf9ro0Ug/view?embed",
+        slideThumbnail: "/images/project/slides/thesis.png",
         period: "Jan 2026 – Jun 2026",
         teamSize: "Undergraduate Thesis"
     },
@@ -26,6 +61,7 @@ export const projects: Project[] = [
         period: "Feb 2025 – Jun 2025",
         teamSize: "Team of 6",
         slidesUrl: "https://www.canva.com/design/DAGoEhRvM4w/WrOz9num55xeZ0AEdMLxYw/view?embed",
+        slideThumbnail: "/images/project/slides/rencanakan.png",
         images: ["/images/project/ppl/1.jpeg", "/images/project/ppl/2.jpeg"]
     },
     {
@@ -53,6 +89,7 @@ export const projects: Project[] = [
         period: "Oct 2024 – Dec 2024",
         teamSize: "Team of 4",
         slidesUrl: "https://www.canva.com/design/DAGYccIbmos/AkBPPxSsasdBwReQ-YolLw/view?embed",
+        slideThumbnail: "/images/project/slides/kg.png",
         images: ["/images/project/kg/1.jpeg"]
     },
     {
@@ -67,6 +104,7 @@ export const projects: Project[] = [
         period: "Mar 2025 – Jun 2025",
         teamSize: "Team of 3",
         slidesUrl: "https://www.canva.com/design/DAGpr5tBgXU/YpiMRikj6n7TdknGrE14Sw/view?embed",
+        slideThumbnail: "/images/project/slides/nli.png",
         images: ["/images/project/dl/1.jpeg"]
     },
     {
@@ -80,7 +118,8 @@ export const projects: Project[] = [
         githubUrl: "https://github.com/Abbilville/cc-fraud-sl-rl",
         period: "Mar 2025 – May 2025",
         teamSize: "Team of 2",
-        slidesUrl: "https://www.canva.com/design/DAGnzJsjpPI/baKX3E25_bAiSVLlZT-wCw/view?embed"
+        slidesUrl: "https://www.canva.com/design/DAGnzJsjpPI/baKX3E25_bAiSVLlZT-wCw/view?embed",
+        slideThumbnail: "/images/project/slides/fraud.png"
     },
     {
         slug: "sibansos-ux-design",
@@ -94,6 +133,7 @@ export const projects: Project[] = [
         period: "Jan 2024 – Sep 2024",
         teamSize: "Team of 3",
         slidesUrl: "https://www.canva.com/design/DAGN1KVjuWw/6Ail76jxo9WDywzVo7hFsg/view?embed",
+        slideThumbnail: "/images/project/slides/sibansos.png",
         images: [
             "/images/project/gemastik/1.jpeg",
             "/images/project/gemastik/2.jpeg",

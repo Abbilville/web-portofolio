@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { SiGithub, SiLinkedin, SiMedium } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { personalInfo } from "@/data/personal";
@@ -42,7 +42,7 @@ export function Hero() {
                             {...itemMotion(0.08)}
                             className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.65rem] lg:leading-[1.06]"
                         >
-                            {personalInfo.name}
+                            <span className="text-accent">Abbil</span>haidar Farras Zulfikar
                         </motion.h1>
 
                         <motion.p
@@ -145,33 +145,6 @@ export function Hero() {
                                         className="object-cover object-top"
                                         priority
                                     />
-                                </div>
-
-                                {/* Compact floating credential pill */}
-                                <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-border bg-background/85 px-3.5 py-2.5 backdrop-blur-md">
-                                    <div className="flex items-center gap-2.5 min-w-0">
-                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white p-1 border border-border">
-                                            <Image
-                                                src="/images/education/universitas-indonesia.png"
-                                                alt="Universitas Indonesia"
-                                                width={20}
-                                                height={20}
-                                                className="h-full w-full object-contain"
-                                            />
-                                        </div>
-                                        <div className="min-w-0">
-                                            <p className="truncate text-xs font-semibold text-foreground">
-                                                B.Sc. Computer Science
-                                            </p>
-                                            <p className="truncate text-[11px] text-muted-foreground">
-                                                Universitas Indonesia
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-accent/25 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent tabular-nums">
-                                        <Sparkles className="h-3 w-3" aria-hidden="true" />
-                                        3.93
-                                    </span>
                                 </div>
                             </motion.div>
                         </div>

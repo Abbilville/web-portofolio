@@ -10,7 +10,6 @@ import {
     FileText,
     Image as ImageIcon,
     Maximize2,
-    Sparkles,
     Users
 } from "lucide-react";
 import { SiGithub } from "react-icons/si";
@@ -25,8 +24,9 @@ type CategoryFilter = "all" | ProjectItem["category"];
 
 const FILTER_OPTIONS: { value: CategoryFilter; label: string }[] = [
     { value: "all", label: "All" },
-    { value: "ai", label: "AI & ML" },
+    { value: "systems", label: "Systems & Tools" },
     { value: "fullstack", label: "Full-Stack" },
+    { value: "ai", label: "AI & ML" },
     { value: "web", label: "Knowledge Graph" },
     { value: "design", label: "UX Design" }
 ];
@@ -41,18 +41,32 @@ function ShowcaseVisual({
     const hasImages = Boolean(project.images && project.images.length > 0);
     const hasSlides = Boolean(project.slidesUrl);
 
-    const [mode, setMode] = useState<"photos" | "slides">(hasImages ? "photos" : "slides");
+    // Default to Slides whenever slidesUrl exists; otherwise Photos
+    const [mode, setMode] = useState<"slides" | "photos">(hasSlides ? "slides" : "photos");
     const [photoIndex, setPhotoIndex] = useState(0);
-    const [slidesLoaded, setSlidesLoaded] = useState(false);
 
     const images = project.images ?? [];
     const currentPhoto = images[photoIndex] ?? images[0];
 
     return (
         <div className="flex flex-col gap-3">
-            {/* Clean Mode Bar */}
+            {/* Mode Bar */}
             <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
+                    {hasSlides && (
+                        <button
+                            type="button"
+                            onClick={() => setMode("slides")}
+                            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                                mode === "slides"
+                                    ? "bg-foreground text-background"
+                                    : "border border-border bg-background/70 text-muted-foreground hover:text-foreground"
+                            }`}
+                        >
+                            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Slides</span>
+                        </button>
+                    )}
                     {hasImages && (
                         <button
                             type="button"
@@ -65,23 +79,6 @@ function ShowcaseVisual({
                         >
                             <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Photos{images.length > 1 ? ` (${images.length})` : ""}</span>
-                        </button>
-                    )}
-                    {hasSlides && (
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setMode("slides");
-                                setSlidesLoaded(true);
-                            }}
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
-                                mode === "slides"
-                                    ? "bg-foreground text-background"
-                                    : "border border-border bg-background/70 text-muted-foreground hover:text-foreground"
-                            }`}
-                        >
-                            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Slides</span>
                         </button>
                     )}
                 </div>
@@ -101,12 +98,21 @@ function ShowcaseVisual({
 
             {/* Wide 16:9 Stage */}
             <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-muted/40">
-                {mode === "photos" && currentPhoto ? (
+                {mode === "slides" && project.slidesUrl ? (
+                    <iframe
+                        src={project.slidesUrl}
+                        title={`${project.title} interactive slides`}
+                        allowFullScreen
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full border-0"
+                    />
+                ) : currentPhoto ? (
                     <>
                         <Image
                             src={currentPhoto}
                             alt={`${project.title} preview ${photoIndex + 1}`}
                             fill
+                            priority
                             sizes="(max-width: 1024px) 100vw, 640px"
                             className="cursor-zoom-in object-cover transition-transform duration-300 hover:scale-[1.02]"
                             onClick={() => onExpandImages(images, photoIndex)}
@@ -141,46 +147,6 @@ function ShowcaseVisual({
                             </>
                         )}
                     </>
-                ) : project.slidesUrl ? (
-                    slidesLoaded ? (
-                        <iframe
-                            src={project.slidesUrl}
-                            title={`${project.title} interactive slides`}
-                            allowFullScreen
-                            loading="lazy"
-                            className="absolute inset-0 h-full w-full border-0"
-                        />
-                    ) : (
-                        <div className="bg-dot-grid relative flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
-                            <div
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-0"
-                                style={{
-                                    background:
-                                        "radial-gradient(circle at 50% 45%, var(--spotlight-color), transparent 72%)"
-                                }}
-                            />
-                            <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-surface text-accent shadow-sm">
-                                <Sparkles className="h-5 w-5" aria-hidden="true" />
-                            </div>
-                            <div className="relative z-10 max-w-sm">
-                                <p className="text-sm font-semibold text-foreground">
-                                    {project.title}
-                                </p>
-                                <p className="mt-1 text-xs text-muted-foreground">
-                                    Interactive slide deck ready to preview right here.
-                                </p>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => setSlidesLoaded(true)}
-                                className="relative z-10 inline-flex items-center gap-2 rounded-xl bg-foreground px-4 py-2 text-xs font-medium text-background transition-transform hover:opacity-90 active:scale-[0.98]"
-                            >
-                                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>Load Interactive Slides</span>
-                            </button>
-                        </div>
-                    )
                 ) : null}
             </div>
         </div>
@@ -230,12 +196,12 @@ export function Project() {
                 {/* Header & Animated Filter Tabs */}
                 <Reveal>
                     <div className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-                        <div className="max-w-2xl">
+                        <div className="max-w-xl">
                             <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                                 Featured Projects
                             </h2>
                             <p className="mt-2.5 text-base text-muted-foreground">
-                                Interactive showcase across deep learning research, search engines, full-stack platforms, and UX design.
+                                Developer tooling, full-stack platforms, AI research, and UX design work.
                             </p>
                         </div>
 
@@ -403,19 +369,19 @@ export function Project() {
                     </Reveal>
                 )}
 
-                {/* Clickable Thumbnail Filmstrip Below */}
+                {/* Clickable Thumbnail Filmstrip Below (prefers slideThumbnail when slides exist) */}
                 {filteredProjects.length > 1 && (
-                    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+                    <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
                         {filteredProjects.map((project, idx) => {
                             const isActive = idx === safeIndex;
-                            const thumb = project.images?.[0];
+                            const thumb = project.slideThumbnail || project.images?.[0];
                             return (
                                 <button
                                     key={project.slug}
                                     type="button"
                                     onClick={() => goToSlide(idx)}
                                     aria-current={isActive ? "true" : undefined}
-                                    className={`group/film relative flex flex-col overflow-hidden rounded-xl border p-2 text-left transition-all duration-200 ${
+                                    className={`group/film relative flex flex-col overflow-hidden rounded-xl border p-1.5 text-left transition-all duration-200 ${
                                         isActive
                                             ? "border-accent bg-surface shadow-sm"
                                             : "border-border bg-surface/60 opacity-75 hover:border-border-strong hover:opacity-100"
@@ -427,7 +393,7 @@ export function Project() {
                                                 src={thumb}
                                                 alt={project.title}
                                                 fill
-                                                sizes="160px"
+                                                sizes="140px"
                                                 className="object-cover transition-transform duration-300 group-hover/film:scale-105"
                                             />
                                         ) : (
@@ -437,7 +403,7 @@ export function Project() {
                                         )}
                                     </div>
                                     <p
-                                        className={`mt-2 truncate text-[11px] font-medium ${
+                                        className={`mt-1.5 truncate text-[11px] font-medium ${
                                             isActive ? "text-foreground" : "text-muted-foreground"
                                         }`}
                                     >
@@ -446,7 +412,7 @@ export function Project() {
                                     {isActive && (
                                         <span
                                             aria-hidden="true"
-                                            className="absolute right-2 bottom-0 left-2 h-[2px] rounded-full bg-accent"
+                                            className="absolute right-1.5 bottom-0 left-1.5 h-[2px] rounded-full bg-accent"
                                         />
                                     )}
                                 </button>
