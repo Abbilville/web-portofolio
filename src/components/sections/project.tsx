@@ -42,8 +42,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                 {/* Media Preview Area */}
                 {(hasImages || hasSlides) && (
                     <div className="mb-5">
-                        {hasImages && hasSlides && (
-                            <div className="mb-2.5 flex items-center gap-1.5">
+                        <div className="mb-2.5 flex min-h-[28px] items-center gap-1.5">
+                            {hasImages && (
                                 <button
                                     type="button"
                                     onClick={() => setViewMode("images")}
@@ -56,6 +56,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                                     <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                                     <span>Photos</span>
                                 </button>
+                            )}
+                            {hasSlides && (
                                 <button
                                     type="button"
                                     onClick={() => {
@@ -71,8 +73,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                                     <span>Slides</span>
                                 </button>
-                            </div>
-                        )}
+                            )}
+                        </div>
 
                         <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-muted/50">
                             {viewMode === "images" && project.images && project.images.length > 0 ? (
