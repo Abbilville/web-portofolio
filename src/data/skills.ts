@@ -1,188 +1,64 @@
 import { Skill } from "@/types/index";
 
 export const skills: Skill[] = [
-    // Backend
-    {
-        name: "JavaScript",
-        category: "backend",
-        level: "expert",
-    },
-    {
-        name: "Java",
-        category: "backend",
-        level: "expert",
-    },
-    {
-        name: "Python",
-        category: "backend",
-        level: "expert",
-    },
-    {
-        name: "Spring Boot",
-        category: "backend",
-        level: "advanced",
-    },
-    {
-        name: "Django",
-        category: "backend",
-        level: "advanced",
-    },
-    {
-        name: "Node.js",
-        category: "backend",
-        level: "intermediate",
-    },
-    {
-        name: "RESTful API",
-        category: "backend",
-        level: "advanced",
-    },
+    // Backend & Systems
+    { name: "Go (Golang)", category: "backend" },
+    { name: "C++", category: "backend" },
+    { name: "Java", category: "backend" },
+    { name: "Python", category: "backend" },
+    { name: "Spring Boot", category: "backend" },
+    { name: "Node.js & Express", category: "backend" },
+    { name: "Django", category: "backend" },
+    { name: "REST APIs", category: "backend" },
+    { name: "MCP & Tree-sitter", category: "backend" },
+    { name: "BPMN / Low-Code", category: "backend" },
+    { name: "FFmpeg", category: "backend" },
+    { name: "Rust", category: "backend" },
 
     // Frontend
-    {
-        name: "React.js",
-        category: "frontend",
-        level: "advanced",
-    },
-    {
-        name: "TypeScript",
-        category: "frontend",
-        level: "advanced",
-    },
-    {
-        name: "JavaScript",
-        category: "frontend",
-        level: "advanced",
-    },
-    {
-        name: "Vue.js",
-        category: "frontend",
-        level: "intermediate",
-    },
-    {
-        name: "Tailwind CSS",
-        category: "frontend",
-        level: "advanced",
-    },
+    { name: "TypeScript", category: "frontend" },
+    { name: "JavaScript", category: "frontend" },
+    { name: "React", category: "frontend" },
+    { name: "Next.js", category: "frontend" },
+    { name: "Vue.js", category: "frontend" },
+    { name: "Tailwind CSS", category: "frontend" },
+    { name: "Vite", category: "frontend" },
 
-    // Database
-    {
-        name: "PostgreSQL",
-        category: "database",
-        level: "advanced",
-    },
-    {
-        name: "MongoDB",
-        category: "database",
-        level: "advanced",
-    },
-    {
-        name: "SQL",
-        category: "database",
-        level: "advanced",
-    },
+    // Database & Messaging
+    { name: "PostgreSQL", category: "database" },
+    { name: "SQL", category: "database" },
+    { name: "Apache Kafka", category: "database" },
+    { name: "OpenSearch", category: "database" },
+    { name: "MongoDB", category: "database" },
+    { name: "RDF / Knowledge Graphs", category: "database" },
+    { name: "libpqxx", category: "database" },
 
-    // ML & AI
-    {
-        name: "PyTorch",
-        category: "ml",
-        level: "advanced",
-    },
-    {
-        name: "Scikit-learn",
-        category: "ml",
-        level: "advanced",
-    },
-    {
-        name: "HuggingFace Transformers",
-        category: "ml",
-        level: "intermediate",
-    },
-    {
-        name: "Pandas & NumPy",
-        category: "ml",
-        level: "advanced",
-    },
-    {
-        name: "Machine Learning",
-        category: "ml",
-        level: "advanced",
-    },
-    {
-        name: "NLP",
-        category: "ml",
-        level: "intermediate",
-    },
+    // AI & Machine Learning
+    { name: "PyTorch", category: "ml" },
+    { name: "HuggingFace Transformers", category: "ml" },
+    { name: "AWS Bedrock & Claude API", category: "ml" },
+    { name: "Mistral & RAG", category: "ml" },
+    { name: "OpenCV", category: "ml" },
+    { name: "Diffusion Models & GANs", category: "ml" },
+    { name: "Google Earth Engine", category: "ml" },
+    { name: "Scikit-learn", category: "ml" },
 
     // Cloud & DevOps
-    {
-        name: "Amazon Web Services (AWS)",
-        category: "cloud",
-        level: "intermediate",
-    },
-    {
-        name: "Google Cloud Platform (GCP)",
-        category: "cloud",
-        level: "intermediate",
-    },
-    {
-        name: "Firebase",
-        category: "cloud",
-        level: "intermediate",
-    },
-    {
-        name: "Docker",
-        category: "cloud",
-        level: "beginner",
-    },
+    { name: "AWS", category: "cloud" },
+    { name: "Google Cloud (GCP)", category: "cloud" },
+    { name: "Docker", category: "cloud" },
+    { name: "Kubernetes", category: "cloud" },
+    { name: "CI/CD Pipelines", category: "cloud" },
+    { name: "Linux", category: "cloud" },
 
-    // Tools
-    {
-        name: "Git & GitHub",
-        category: "tools",
-        level: "advanced",
-    },
-    {
-        name: "Kafka",
-        category: "tools",
-        level: "intermediate",
-    },
-    {
-        name: "Jupyter Notebook",
-        category: "tools",
-        level: "advanced",
-    },
-    {
-        name: "Jira",
-        category: "tools",
-        level: "intermediate",
-    },
-
-    // Design
-    {
-        name: "Figma",
-        category: "design",
-        level: "intermediate",
-    },
-    {
-        name: "UX Design",
-        category: "design",
-        level: "intermediate",
-    },
-    {
-        name: "Prototyping",
-        category: "design",
-        level: "intermediate",
-    },
+    // Engineering & Design Tools
+    { name: "Git & GitHub", category: "tools" },
+    { name: "Test-Driven Development", category: "tools" },
+    { name: "SOLID Principles", category: "tools" },
+    { name: "Mockito", category: "tools" },
+    { name: "Exiv2 & vcpkg", category: "tools" },
+    { name: "Figma", category: "tools" }
 ];
 
-// Helper functions
-export const getSkillsByCategory = (category: Skill["category"]) => skills.filter((s) => s.category === category);
-
-export const getBackendSkills = () => getSkillsByCategory("backend");
-export const getFrontendSkills = () => getSkillsByCategory("frontend");
-export const getDatabaseSkills = () => getSkillsByCategory("database");
-export const getMLSkills = () => getSkillsByCategory("ml");
-export const getCloudSkills = () => getSkillsByCategory("cloud");
-export const getToolSkills = () => getSkillsByCategory("tools");
-export const getDesignSkills = () => getSkillsByCategory("design");
+export const getSkillsByCategory = (category: Skill["category"]) =>
+    skills.filter((s) => s.category === category);

@@ -1,13 +1,17 @@
-import { PersonalInfo, SocialLink } from "@/types/index";
+import { NavItem, PersonalInfo, SocialLink } from "@/types/index";
 
 export const personalInfo: PersonalInfo = {
     name: "Abbilhaidar Farras Zulfikar",
-    role: "Backend Developer & Machine Learning Enthusiast",
-    tagline: "Building scalable systems and exploring machine learning",
+    role: "Software & AI Engineer",
+    tagline: "Backend systems, developer tooling, and production AI workflows.",
     location: "Jakarta, Indonesia",
     email: "abbilville@gmail.com",
     phone: "(+62) 82110884760",
-    summary: "A passionate Computer Science student who enjoys building useful software and learning new technologies. Experienced in backend development, machine learning, and search systems. Interested in solving real-world problems and working on meaningful projects in software engineering and data science."
+    summary:
+        "Software & AI Engineer and Computer Science graduate from Universitas Indonesia. Focused on backend architectures, distributed systems, developer tooling, and building reliable applied AI software.",
+    about:
+        "Computer Science graduate from Universitas Indonesia (GPA 3.93/4.00) with experience across backend engineering, full-stack systems, and production AI pipelines. I work primarily with Go, C++, Java (Spring Boot), Node.js, React, Python, and PostgreSQL—building everything from Tree-sitter knowledge graphs and low-latency C++ engines to event-driven media pipelines and generative AI document workflows.",
+    resumeUrl: "/Resume_Abbilhaidar Farras Zulfikar.pdf"
 };
 
 export const socialLinks: SocialLink[] = [
@@ -15,11 +19,6 @@ export const socialLinks: SocialLink[] = [
         name: "GitHub",
         url: "https://github.com/Abbilville",
         icon: "Github"
-    },
-    {
-        name: "Instagram",
-        url: "https://instagram.com/abbilville",
-        icon: "Instagram"
     },
     {
         name: "LinkedIn",
@@ -32,18 +31,23 @@ export const socialLinks: SocialLink[] = [
         icon: "Medium"
     },
     {
+        name: "Instagram",
+        url: "https://instagram.com/abbilville",
+        icon: "Instagram"
+    },
+    {
         name: "Email",
         url: "mailto:abbilville@gmail.com",
         icon: "Mail"
     }
 ];
 
-export const navItems = [
+export const navItems: NavItem[] = [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
-    { label: "Education", href: "#education" },
-    { label: "Skills", href: "#skills" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
-    { label: "Contact", href: "#contact" },
+    { label: "Skills", href: "#skills" },
+    { label: "Education", href: "#education" },
+    { label: "Contact", href: "#contact" }
 ];
