@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -206,17 +206,14 @@ export function Project() {
     const safeIndex = activeIndex < filteredProjects.length ? activeIndex : 0;
     const activeProject = filteredProjects[safeIndex] ?? filteredProjects[0];
 
-    const goToSlide = useCallback(
-        (nextIndex: number) => {
-            if (filteredProjects.length <= 1) return;
-            const normalized =
-                ((nextIndex % filteredProjects.length) + filteredProjects.length) %
-                filteredProjects.length;
-            setDirection(nextIndex >= safeIndex ? 1 : -1);
-            setActiveIndex(normalized);
-        },
-        [filteredProjects.length, safeIndex]
-    );
+    const goToSlide = (nextIndex: number) => {
+        if (filteredProjects.length <= 1) return;
+        const normalized =
+            ((nextIndex % filteredProjects.length) + filteredProjects.length) %
+            filteredProjects.length;
+        setDirection(nextIndex >= safeIndex ? 1 : -1);
+        setActiveIndex(normalized);
+    };
 
     const handleFilterChange = (category: CategoryFilter) => {
         setActiveFilter(category);
@@ -243,7 +240,7 @@ export function Project() {
                             </p>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5 lg:shrink-0">
                             {FILTER_OPTIONS.map((option) => {
                                 const isActive = activeFilter === option.value;
                                 return (
@@ -251,7 +248,7 @@ export function Project() {
                                         key={option.value}
                                         type="button"
                                         onClick={() => handleFilterChange(option.value)}
-                                        className={`relative rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                                        className={`relative rounded-xl px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                                             isActive
                                                 ? "text-background"
                                                 : "border border-border bg-surface text-muted-foreground hover:border-border-strong hover:text-foreground"
@@ -291,8 +288,8 @@ export function Project() {
                                                 ? { opacity: 0 }
                                                 : { opacity: 0, x: direction > 0 ? -28 : 28 }
                                         }
-                                        transition={{ type: "spring", bounce: 0, duration: 0.36 }}
-                                        className="grid items-center gap-7 lg:grid-cols-12 lg:gap-8"
+                                        transition={{ type: "spring", bounce: 0, duration: 0.32 }}
+                                        className="grid items-center gap-7 px-0.5 lg:grid-cols-12 lg:gap-8"
                                     >
                                         {/* Left Visual Stage (7 cols) */}
                                         <div className="lg:col-span-7">
