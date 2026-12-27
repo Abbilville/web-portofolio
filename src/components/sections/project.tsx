@@ -109,10 +109,12 @@ function ShowcaseVisual({
                 ) : currentPhoto ? (
                     <>
                         <Image
+                            key={currentPhoto}
                             src={currentPhoto}
                             alt={`${project.title} preview ${photoIndex + 1}`}
                             fill
                             priority
+                            unoptimized
                             sizes="(max-width: 1024px) 100vw, 640px"
                             className="cursor-zoom-in object-cover transition-transform duration-300 hover:scale-[1.02]"
                             onClick={() => onExpandImages(images, photoIndex)}
@@ -393,6 +395,7 @@ export function Project() {
                                                 src={thumb}
                                                 alt={project.title}
                                                 fill
+                                                unoptimized
                                                 sizes="140px"
                                                 className="object-cover transition-transform duration-300 group-hover/film:scale-105"
                                             />

@@ -13,8 +13,8 @@ export const projects: Project[] = [
         period: "2026 – Present",
         teamSize: "Open-Source Project",
         images: [
-            "/images/project/cb-indexer/2.png",
-            "/images/project/cb-indexer/1.png"
+            "/images/project/cb-indexer/ast-galaxy.png",
+            "/images/project/cb-indexer/dashboard.png"
         ]
     },
     {
