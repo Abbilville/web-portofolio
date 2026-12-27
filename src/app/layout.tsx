@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { SpotlightBackground } from "@/components/ui/spotlight-background";
 import { personalInfo } from "@/data/personal";
 
 const geistSans = Geist({
@@ -58,7 +59,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <html lang="en" suppressHydrationWarning>
             <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
                 <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-                    <div className="flex min-h-screen flex-col bg-background text-foreground">
+                    <SpotlightBackground />
+                    <div className="relative flex min-h-screen flex-col">
                         <Header />
                         <main id="main-content" className="flex-1">
                             {children}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -38,7 +39,7 @@ export function Header() {
             className={cn(
                 "fixed top-0 right-0 left-0 z-50 transition-colors duration-200",
                 scrolled
-                    ? "border-b border-border/80 bg-background/80 backdrop-blur-md"
+                    ? "border-b border-border/80 bg-background/75 backdrop-blur-xl"
                     : "border-b border-transparent bg-transparent"
             )}
         >
@@ -55,14 +56,15 @@ export function Header() {
             >
                 <a
                     href="#home"
-                    className="text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80"
+                    className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80"
                     translate="no"
                 >
-                    Abbilhaidar FZ
+                    <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                    <span>Abbilhaidar FZ</span>
                 </a>
 
-                {/* Desktop Navigation */}
-                <div className="hidden items-center gap-6 md:flex">
+                {/* Desktop Navigation with spring sliding pill */}
+                <div className="hidden items-center gap-1 md:flex">
                     {navItems.map((item) => {
                         const isActive = activeSection === item.href;
                         return (
@@ -71,29 +73,38 @@ export function Header() {
                                 href={item.href}
                                 aria-current={isActive ? "page" : undefined}
                                 className={cn(
-                                    "text-sm transition-colors",
+                                    "relative rounded-lg px-3 py-1.5 text-sm transition-colors",
                                     isActive
                                         ? "font-medium text-foreground"
                                         : "text-muted-foreground hover:text-foreground"
                                 )}
                             >
+                                {isActive && (
+                                    <motion.span
+                                        layoutId="activeNavPill"
+                                        transition={{ type: "spring", bounce: 0.15, duration: 0.35 }}
+                                        className="absolute inset-0 -z-10 rounded-lg border border-border bg-surface"
+                                    />
+                                )}
                                 {item.label}
                             </a>
                         );
                     })}
 
-                    <div className="h-4 w-px bg-border" aria-hidden="true" />
+                    <div className="mx-2 h-4 w-px bg-border" aria-hidden="true" />
 
                     <a
                         href={personalInfo.resumeUrl}
                         download="CV_Abbilhaidar_Farras_Zulfikar.pdf"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-foreground px-3.5 text-xs font-medium text-background transition-opacity hover:opacity-90"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-foreground px-3.5 text-xs font-medium text-background transition-transform hover:opacity-90 active:scale-[0.97]"
                     >
                         <Download className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Resume</span>
                     </a>
 
-                    <ThemeToggle />
+                    <div className="ml-1.5">
+                        <ThemeToggle />
+                    </div>
                 </div>
 
                 {/* Mobile Menu Actions */}
@@ -117,7 +128,7 @@ export function Header() {
 
             {/* Mobile Dropdown */}
             {mobileMenuOpen && (
-                <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-md md:hidden">
+                <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-xl md:hidden">
                     <div className="flex flex-col gap-1">
                         {navItems.map((item) => {
                             const isActive = activeSection === item.href;
