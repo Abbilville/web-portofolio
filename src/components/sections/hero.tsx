@@ -1,85 +1,78 @@
 "use client";
 
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { personalInfo } from "@/data/personal";
-import { Reveal } from "@/components/ui/reveal";
-import Image from "next/image";
 
 export function Hero() {
     return (
-        <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-20">
-            <div className="absolute inset-0 -z-10">
-                <div className="absolute top-20 left-10 h-96 w-96 animate-pulse rounded-full bg-primary-500/20 blur-3xl" />
-                <div className="absolute right-10 bottom-20 h-[500px] w-[500px] animate-pulse rounded-full bg-secondary-500/20 blur-3xl delay-700" />
-            </div>
+        <section id="home" className="relative flex min-h-[88vh] items-center pt-24 pb-16">
+            <div className="mx-auto w-full max-w-6xl px-6 lg:px-8">
+                <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+                    {/* Left Column: Clean Intro */}
+                    <div className="lg:col-span-7">
+                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground">
+                            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                            <span>{personalInfo.role}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1">
+                                <MapPin className="h-3 w-3" aria-hidden="true" />
+                                {personalInfo.location}
+                            </span>
+                        </div>
 
-            <div className="container mx-auto max-w-7xl px-6 lg:px-12">
-                <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-                    <div>
-                        <Reveal delay={0.1}>
-                            <p className="mb-3 text-lg text-muted-foreground md:text-xl">
-                                Hi there! I&apos;m
-                            </p>
-                        </Reveal>
+                        <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+                            {personalInfo.name}
+                        </h1>
 
-                        <Reveal delay={0.2}>
-                            <h1 className="mb-4 text-5xl font-bold leading-tight md:text-6xl lg:text-7xl">
-                                <span className="gradient-text">Abbil</span>
-                                <span>haidar</span>{" "}
-                                <span className="text-foreground">Farras Zulfikar</span>
-                            </h1>
-                        </Reveal>
+                        <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                            {personalInfo.summary}
+                        </p>
 
-                        <Reveal delay={0.3}>
-                            <p className="mb-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-                                Final year Computer Science student at Universitas Indonesia and a Backend Developer enthusiast
-                                with a passion for building scalable backend systems and exploring machine learning applications.
-                            </p>
-                        </Reveal>
-
-                        <Reveal delay={0.4}>
-                            <div className="flex flex-wrap gap-4">
-                                <a href="#projects">
-                                    <Button size="lg" className="group text-base">
-                                        View Projects
-                                        <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                                    </Button>
-                                </a>
-                                <a href="/Resume_Abbilhaidar Farras Zulfikar.pdf" download>
-                                    <Button size="lg" variant="outline" className="group text-base">
-                                        <Download className="mr-2 h-5 w-5 transition-transform group-hover:translate-y-1" />
-                                        Resume
-                                    </Button>
-                                </a>
-                                <a href="#contact">
-                                    <Button size="lg" variant="outline" className="group text-base">
-                                        <Mail className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
-                                        Get In Touch
-                                    </Button>
-                                </a>
-                            </div>
-                        </Reveal>
+                        <div className="mt-8 flex flex-wrap items-center gap-3">
+                            <a href="#projects">
+                                <Button size="lg" variant="primary" className="group gap-2">
+                                    <span>View Projects</span>
+                                    <ArrowRight
+                                        className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                                        aria-hidden="true"
+                                    />
+                                </Button>
+                            </a>
+                            <a
+                                href={personalInfo.resumeUrl}
+                                download="CV_Abbilhaidar_Farras_Zulfikar.pdf"
+                            >
+                                <Button size="lg" variant="outline" className="gap-2">
+                                    <Download className="h-4 w-4" aria-hidden="true" />
+                                    <span>Resume</span>
+                                </Button>
+                            </a>
+                            <a href="#contact">
+                                <Button size="lg" variant="ghost" className="gap-2">
+                                    <Mail className="h-4 w-4" aria-hidden="true" />
+                                    <span>Contact</span>
+                                </Button>
+                            </a>
+                        </div>
                     </div>
 
-                    <Reveal delay={0.5}>
-                        <div className="relative mx-auto w-full max-w-lg lg:mx-0">
-                            <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-500/20 to-purple-600/20 p-2 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/30">
-                                <div className="relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500/10 to-purple-600/10">
-                                    <Image
-                                        src="/images/profile/profile.jpg"
-                                        alt={personalInfo.name}
-                                        fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-110"
-                                        priority
-                                    />
-                                </div>
+                    {/* Right Column: Clean Rounded Portrait */}
+                    <div className="lg:col-span-5">
+                        <div className="mx-auto w-full max-w-sm rounded-3xl border border-border bg-surface p-2.5 shadow-sm lg:ml-auto lg:mr-0">
+                            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-white">
+                                <Image
+                                    src="/images/profile/profile.jpg"
+                                    alt={personalInfo.name}
+                                    fill
+                                    sizes="(max-width: 1024px) 360px, 384px"
+                                    className="object-cover object-top"
+                                    priority
+                                />
                             </div>
-
-                            <div className="absolute -top-4 -right-4 h-24 w-24 rounded-full bg-primary-500/20 blur-2xl animate-pulse" />
-                            <div className="absolute -bottom-4 -left-4 h-32 w-32 rounded-full bg-secondary-500/20 blur-2xl animate-pulse delay-500" />
                         </div>
-                    </Reveal>
+                    </div>
                 </div>
             </div>
         </section>

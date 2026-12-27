@@ -1,69 +1,64 @@
 "use client";
 
-import { GlassCard } from "@/components/ui/glass-card";
-import { Reveal } from "@/components/ui/reveal";
-import { Code2, Database, Brain, Rocket } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { personalInfo } from "@/data/personal";
+import { Code2, Database, Brain, GraduationCap } from "lucide-react";
+
+const highlights = [
+    {
+        icon: Code2,
+        title: "Backend & Systems",
+        description:
+            "Building services and developer tools with Go, C++, Java Spring Boot, Node.js, and Django."
+    },
+    {
+        icon: Database,
+        title: "Data & Messaging",
+        description:
+            "Designing relational schemas, search indices, and event pipelines with PostgreSQL, Kafka, and OpenSearch."
+    },
+    {
+        icon: Brain,
+        title: "Production AI & ML",
+        description:
+            "Integrating AWS Bedrock, Claude API, PyTorch models, OpenCV validation, and MCP agent servers."
+    },
+    {
+        icon: GraduationCap,
+        title: "Engineering & Teaching",
+        description:
+            "Computer Science graduate from Universitas Indonesia (GPA 3.93/4.00) and Teaching Assistant across 10 courses."
+    }
+];
 
 export function About() {
-    const highlights = [
-        {
-            icon: Code2,
-            title: "Backend Enthusiast",
-            description: "Proficient in Express Node JS, Java Spring Boot, Python Django, and building robust REST APIs"
-        },
-        {
-            icon: Database,
-            title: "Data-Driven",
-            description: "Experience with PostgreSQL, MongoDB, and optimizing database performance"
-        },
-        {
-            icon: Brain,
-            title: "ML Enthusiast",
-            description: "Exploring NLP, Computer Vision, and Reinforcement Learning applications"
-        },
-        {
-            icon: Rocket,
-            title: "Fast Learner",
-            description: "Quick to adapt to new technologies and passionate about continuous improvement"
-        }
-    ];
-
     return (
-        <section id="about" className="py-24">
-            <div className="container mx-auto max-w-7xl px-6 lg:px-12">
-                <Reveal>
-                    <div className="mb-16 text-center">
-                        <h2 className="mb-4 text-4xl font-bold md:text-5xl">
-                            About <span className="gradient-text">Me</span>
-                        </h2>
-                        <div className="mx-auto h-1 w-24 rounded-full bg-gradient-to-r from-blue-500 to-purple-600"></div>
-                    </div>
-                </Reveal>
+        <section id="about" className="border-t border-border/60 py-20 sm:py-24">
+            <div className="mx-auto max-w-6xl px-6 lg:px-8">
+                <div className="mb-12 max-w-2xl">
+                    <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                        About
+                    </h2>
+                    <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                        {personalInfo.about}
+                    </p>
+                </div>
 
-                <Reveal delay={0.2}>
-                    <GlassCard className="mx-auto max-w-4xl mb-12">
-                        <p className="text-lg leading-relaxed text-foreground/90 text-center">
-                            A Computer Science student who enjoys building useful software and learning new technologies.
-                            Has experience in backend development, machine learning, and search systems. Familiar with Python,
-                            Java, JavaScript, and frameworks such as Spring Boot, React, and Django. Interested in solving
-                            real-world problems through software engineering and data science projects.
-                        </p>
-                    </GlassCard>
-                </Reveal>
-
-                <div className="grid gap-6 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4">
-                    {highlights.map((highlight, index) => {
-                        const Icon = highlight.icon;
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {highlights.map((item) => {
+                        const Icon = item.icon;
                         return (
-                            <Reveal key={highlight.title} delay={0.1 * (index + 3)}>
-                                <GlassCard className="text-center h-full">
-                                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center">
-                                        <Icon className="h-8 w-8 text-blue-500" />
-                                    </div>
-                                    <h3 className="mb-2 text-xl font-semibold">{highlight.title}</h3>
-                                    <p className="text-sm text-muted-foreground">{highlight.description}</p>
-                                </GlassCard>
-                            </Reveal>
+                            <Card key={item.title} hover className="flex flex-col">
+                                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-muted text-foreground">
+                                    <Icon className="h-5 w-5" aria-hidden="true" />
+                                </div>
+                                <h3 className="text-base font-semibold text-foreground">
+                                    {item.title}
+                                </h3>
+                                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    {item.description}
+                                </p>
+                            </Card>
                         );
                     })}
                 </div>
