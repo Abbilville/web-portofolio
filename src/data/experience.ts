@@ -2,19 +2,51 @@ import { Experience } from "@/types/index";
 
 export const experiences: Experience[] = [
     {
+        company: "PT Telekomunikasi Indonesia",
+        companyContext: "OSS & Internal Developer Platforms",
+        position: "Developer Intern",
+        location: "Jakarta, Indonesia · Hybrid",
+        startDate: "Aug 2026",
+        endDate: "Present",
+        current: true,
+        techStack: ["Go", "MCP", "Tree-sitter", "Knowledge Graph", "BPMN", "Low-Code"],
+        description: [
+            "Built two Model Context Protocol (MCP) servers enabling AI agents to explore and query code across multiple enterprise repositories.",
+            "Developed a Go and Tree-sitter indexing workflow that extracts repository structure and dependencies into a knowledge graph for onboarding and cross-repository debugging.",
+            "Contributed to CaseFlux, an internal low-code platform enabling teams to visually design and directly execute BPMN business workflows."
+        ]
+    },
+    {
+        company: "PT Tani Bersama Estate",
+        companyContext: "Agritech Decision Systems",
+        position: "AI Engineer Intern",
+        location: "Jakarta, Indonesia · Remote",
+        startDate: "Feb 2026",
+        endDate: "Jun 2026",
+        current: false,
+        techStack: ["C++", "PostgreSQL", "libpqxx", "OpenCV", "Exiv2", "vcpkg"],
+        description: [
+            "Engineered a configuration-driven Decision Support System (DSS) core engine in C++, evaluating dynamic agronomic parameters across rice growth phases for automated recommendations.",
+            "Re-architected legacy Python inference logic into low-latency native C++ for real-time batch execution.",
+            "Built a dual-layer data validation pipeline combining OpenCV image verification and schema validation with an automated test harness."
+        ]
+    },
+    {
         company: "PT Global Chemindo Megatrading",
+        companyContext: "Kalbe Group Subsidiary",
         position: "Fullstack Developer Intern",
-        location: "Jakarta, Indonesia",
+        location: "Jakarta, Indonesia · On-site",
         startDate: "Aug 2025",
         endDate: "Jan 2026",
-        current: true,
-        techStack: ["Node.js", "React", "JavaScript", "PostgreSQL", "AWS"],
+        current: false,
+        techStack: ["Node.js", "React", "PostgreSQL", "AWS Bedrock", "Claude API", "Docker"],
         description: [
-            "Developed a fullstack platform to automate purchase order (PO) processing from unstructured PDFs into structured transactions using OCR",
-            "Implemented an automated order processing system for major Pharma Group clients (e.g., Kalbe), integrating document extraction and approval workflows",
-            "Developed and optimized backend services using Node.js and PostgreSQL to support real-time transaction and shipment workflows",
-            "Integrated AI-based document extraction tools (e.g., AWS Textract, Tesseract) for smarter PO data conversion"
+            "Engineered an automated purchase order (PO) processing platform transforming unstructured enterprise PDFs into structured B2B transactions.",
+            "Integrated Generative AI document extraction powered by AWS Bedrock and Claude API across enterprise pharmaceutical and B2B client accounts, including Kalbe Group workflows.",
+            "Designed relational PostgreSQL schemas and containerized Node.js and React services for real-time order and shipment operations."
         ],
+        certificateUrl: "https://drive.google.com/file/d/13Wvh9EfodFUwWFjw4Kg74H1s1ffPzgS-/view?usp=drive_link",
+        certificateLabel: "View Certificate",
         images: [
             "/images/experience/gcm/1.jpeg",
             "/images/experience/gcm/2.jpeg",
@@ -24,17 +56,17 @@ export const experiences: Experience[] = [
     },
     {
         company: "Videfly",
+        companyContext: "Automated Video Advertising Platform",
         position: "Backend Engineer Intern",
-        location: "Jakarta, Indonesia",
+        location: "Jakarta, Indonesia · Remote",
         startDate: "Jun 2024",
         endDate: "Dec 2024",
         current: false,
-        techStack: ["JavaScript", "FFmpeg", "Canvas2Video", "Kafka"],
+        techStack: ["Node.js", "FFmpeg", "Canvas2Video", "Apache Kafka", "Docker", "AWS", "CI/CD"],
         description: [
-            "Developed a backend system to transform JSON input into templatized video advertisements, enabling users to generate videos by simply providing a product link (e.g., Tokopedia)",
-            "Utilized FFmpeg and Canvas2Video for video generation, automatically incorporating desired images and AI-generated ad copy scraped from the provided links",
-            "Implemented intercomponent communication and variable passing using Kafka",
-            "Successfully created more than 100 JSON templates for automated video generation, significantly expanding the platform's advertising capabilities"
+            "Developed a scalable Node.js, FFmpeg, and Canvas2Video backend service automating dynamic video advertisement synthesis directly from e-commerce product links.",
+            "Implemented asynchronous inter-service messaging and workload decoupling via Apache Kafka for burst video rendering traffic.",
+            "Authored structured JSON layout templates, containerized rendering services with Docker, and set up automated CI/CD deployment pipelines on AWS."
         ],
         certificateUrl: "https://drive.google.com/file/d/1xaOjtHQW1JSkDjqYEh9AdCdoIL6Ci2Ik/view?usp=drive_link",
         certificateLabel: "View Certificate",
@@ -45,16 +77,28 @@ export const experiences: Experience[] = [
         ]
     },
     {
-        company: "Universitas Indonesia",
+        company: "Faculty of Computer Science, Universitas Indonesia",
         position: "Teaching Assistant",
-        location: "Depok, West Java",
+        location: "Depok, Indonesia · Hybrid",
         startDate: "Aug 2023",
-        current: true,
+        endDate: "Jun 2026",
+        current: false,
+        techStack: ["Python", "Java", "SQL", "Data Structures", "Algorithms", "Database Systems", "AI"],
         description: [
-            "Assisted over 100 students per semester across various courses by mentoring, evaluating, and facilitating practical understanding of theoretical topics",
-            "Developed lab modules, practical assignments, and quiz/exam problems tailored to course learning objectives and student progress",
-            "Led hands-on lab sessions and weekly discussions, ensuring clarity and engagement in complex topics such as digital circuits, platform-based systems, and AI fundamentals",
-            "Courses assisted: Digital Systems, Programming Fundamentals 2, Computer Organization, Platform-Based Programming, Algorithm Design & Analysis, Introduction to AI & Data Science, and Calculus II"
+            "Instructed undergraduate students across 10 Computer Science courses covering systems fundamentals, algorithms, databases, platform programming, and artificial intelligence.",
+            "Authored laboratory modules and practical assignments, evaluated code submissions, and provided guidance on memory management, SQL query planning, and API architecture."
+        ],
+        courses: [
+            "Research Methodology & Scientific Writing",
+            "Introduction to AI & Data Science",
+            "Data Structures & Algorithms",
+            "Database Systems",
+            "Calculus II",
+            "Design & Analysis of Algorithms",
+            "Platform-Based Programming",
+            "Introduction to Computer Organization",
+            "Programming Foundations 2",
+            "Introduction to Digital Systems"
         ],
         certificateUrl: "https://drive.google.com/file/d/1R7NKlHG1EMohBhQOX07PqPm9l1DXacTe/view?usp=drive_link",
         certificateLabel: "View Certificate",
@@ -65,8 +109,5 @@ export const experiences: Experience[] = [
             "/images/experience/asdos/4.jpeg",
             "/images/experience/asdos/5.jpeg"
         ]
-    },
+    }
 ];
-
-export const getExperiences = () => experiences;
-export const getCurrentExperience = () => experiences.find((exp) => exp.current);

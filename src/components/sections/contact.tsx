@@ -2,158 +2,162 @@
 
 import { useState } from "react";
 import { personalInfo } from "@/data/personal";
-import { GlassCard } from "@/components/ui/glass-card";
-import { Reveal } from "@/components/ui/reveal";
-import { Send } from "lucide-react";
-import { SiLinkedin, SiInstagram, SiGithub, SiWhatsapp, SiGmail, SiMedium } from "react-icons/si";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
+import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
+import { SiLinkedin, SiInstagram, SiGithub, SiWhatsapp, SiMedium } from "react-icons/si";
+
+const channels = [
+    {
+        name: "GitHub",
+        handle: "github.com/Abbilville",
+        url: "https://github.com/Abbilville",
+        icon: SiGithub
+    },
+    {
+        name: "LinkedIn",
+        handle: "linkedin.com/in/abbilville",
+        url: "https://linkedin.com/in/abbilville",
+        icon: SiLinkedin
+    },
+    {
+        name: "Medium",
+        handle: "medium.com/@Abbilville",
+        url: "https://medium.com/@Abbilville",
+        icon: SiMedium
+    },
+    {
+        name: "WhatsApp",
+        handle: personalInfo.phone,
+        url: `https://wa.me/${personalInfo.phone.replace(/\D/g, "")}`,
+        icon: SiWhatsapp
+    },
+    {
+        name: "Instagram",
+        handle: "@abbilville",
+        url: "https://instagram.com/abbilville",
+        icon: SiInstagram
+    }
+];
 
 export function Contact() {
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        subject: "",
-        message: ""
-    });
+    const [copied, setCopied] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        const mailtoLink = `mailto:${personalInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\n${formData.message}`)}`;
-        window.location.href = mailtoLink;
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(personalInfo.email);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 2200);
+        } catch {
+            window.location.href = `mailto:${personalInfo.email}`;
+        }
     };
 
     return (
-        <section id="contact" className="py-24">
-            <div className="container mx-auto max-w-7xl px-6 lg:px-12">
+        <section id="contact" className="relative border-t border-border/60 py-20 sm:py-24">
+            {/* Subtle closing ambient glow */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-72 w-[720px] -translate-x-1/2 rounded-full opacity-50 blur-3xl"
+                style={{
+                    background:
+                        "radial-gradient(circle, var(--spotlight-color) 0%, transparent 70%)"
+                }}
+            />
+
+            <div className="mx-auto max-w-6xl px-6 lg:px-8">
                 <Reveal>
-                    <div className="mb-16 text-center">
-                        <h2 className="mb-4 text-4xl font-bold md:text-5xl">
-                            Get In <span className="gradient-text">Touch</span>
-                        </h2>
-                        <div className="mx-auto mt-3 h-1 w-24 rounded-full bg-gradient-to-r from-blue-500 to-purple-600"></div>
-                        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-                            Have a project in mind or want to collaborate? I&apos;d love to hear from you!
-                        </p>
+                    <div className="grid items-center gap-8 lg:grid-cols-12">
+                        {/* Left Column */}
+                        <div className="lg:col-span-6">
+                            <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                                Let&apos;s Work Together
+                            </h2>
+                            <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
+                                Open to Software Engineering, Backend, Full-Stack, and AI Engineering opportunities or technical collaborations. Reach out directly by email.
+                            </p>
+
+                            <div className="mt-7 flex flex-wrap items-center gap-3">
+                                <Button
+                                    type="button"
+                                    variant="primary"
+                                    size="lg"
+                                    onClick={handleCopyEmail}
+                                    className="gap-2 font-mono text-xs"
+                                >
+                                    {copied ? (
+                                        <Check className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+                                    ) : (
+                                        <Copy className="h-4 w-4" aria-hidden="true" />
+                                    )}
+                                    <span>{copied ? "Email Copied" : personalInfo.email}</span>
+                                </Button>
+
+                                <a href={`mailto:${personalInfo.email}`}>
+                                    <Button type="button" variant="outline" size="lg" className="gap-2">
+                                        <Mail className="h-4 w-4" aria-hidden="true" />
+                                        <span>Send Email</span>
+                                    </Button>
+                                </a>
+
+                                <a
+                                    href={personalInfo.resumeUrl}
+                                    download="CV_Abbilhaidar_Farras_Zulfikar.pdf"
+                                >
+                                    <Button type="button" variant="ghost" size="lg" className="gap-2">
+                                        <Download className="h-4 w-4" aria-hidden="true" />
+                                        <span>Resume</span>
+                                    </Button>
+                                </a>
+                            </div>
+
+                            <span className="sr-only" aria-live="polite">
+                                {copied ? "Email copied to clipboard." : ""}
+                            </span>
+                        </div>
+
+                        {/* Right Column: Interactive Channel Directory */}
+                        <div className="lg:col-span-6">
+                            <SpotlightCard className="p-2 sm:p-3">
+                                <div className="divide-y divide-border">
+                                    {channels.map((channel) => {
+                                        const Icon = channel.icon;
+                                        return (
+                                            <a
+                                                key={channel.name}
+                                                href={channel.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="group flex items-center justify-between gap-4 rounded-xl px-4 py-3.5 transition-colors hover:bg-muted/60"
+                                            >
+                                                <div className="flex items-center gap-3">
+                                                    <Icon
+                                                        className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-accent"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span className="text-sm font-medium text-foreground">
+                                                        {channel.name}
+                                                    </span>
+                                                </div>
+
+                                                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                                                    <span className="font-mono transition-colors group-hover:text-foreground">
+                                                        {channel.handle}
+                                                    </span>
+                                                    <ArrowUpRight
+                                                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                                                        aria-hidden="true"
+                                                    />
+                                                </div>
+                                            </a>
+                                        );
+                                    })}
+                                </div>
+                            </SpotlightCard>
+                        </div>
                     </div>
                 </Reveal>
-
-                <div className="grid gap-8 lg:grid-cols-5">
-                    <Reveal delay={0.2} className="lg:col-span-2">
-                        <GlassCard>
-                                <h3 className="mb-6 text-2xl font-bold">Contact Information</h3>
-
-                                <div className="space-y-4">
-                                    <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-primary-500/10">
-                                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-500/10 transition-all hover:scale-110">
-                                            <SiGmail className="h-6 w-6" />
-                                        </div>
-                                        <div>
-                                            <p className="text-sm text-muted-foreground">Email</p>
-                                            <p className="font-medium">{personalInfo.email}</p>
-                                        </div>
-                                    </a>
-
-                                    <a href={`https://wa.me/${personalInfo.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-primary-500/10">
-                                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-500/10 transition-all hover:scale-110">
-                                            <SiWhatsapp className="h-6 w-6" />
-                                        </div>
-                                        <div>
-                                            <p className="text-sm text-muted-foreground">WhatsApp</p>
-                                            <p className="font-medium">{personalInfo.phone}</p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div className="mt-8 pt-6 border-t border-foreground/10">
-                                    <h4 className="mb-4 font-semibold">Follow My Socials!</h4>
-                                    <div className="flex gap-3">
-                                        <a href="https://github.com/Abbilville" target="_blank" rel="noopener noreferrer"
-                                           className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-500/10 transition-all hover:scale-110">
-                                            <SiGithub className="h-5 w-5" />
-                                        </a>
-                                        <a href="https://instagram.com/abbilville" target="_blank" rel="noopener noreferrer"
-                                           className="flex h-12 w-12 items-center justify-center rounded-xl transition-all hover:scale-110">
-                                            <SiInstagram className="h-5 w-5" />
-                                        </a>
-                                        <a href="https://linkedin.com/in/abbilville" target="_blank" rel="noopener noreferrer"
-                                           className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-500/10 transition-all hover:scale-110">
-                                            <SiLinkedin className="h-5 w-5" />
-                                        </a>
-                                        <a href="https://medium.com/@Abbilville" target="_blank" rel="noopener noreferrer"
-                                           className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-500/10 transition-all hover:scale-110">
-                                            <SiMedium className="h-5 w-5" />
-                                        </a>
-                                    </div>
-                                </div>
-                            </GlassCard>
-                    </Reveal>
-
-                    <Reveal delay={0.3} className="lg:col-span-3">
-                        <GlassCard>
-                            <h3 className="mb-6 text-2xl font-bold">Send Me a Message!</h3>
-                            <form onSubmit={handleSubmit} className="space-y-6">
-                                <div className="grid gap-6 md:grid-cols-2">
-                                    <div>
-                                        <label htmlFor="name" className="mb-2 block text-sm font-medium">Name</label>
-                                        <input
-                                            type="text"
-                                            id="name"
-                                            required
-                                            className="w-full rounded-xl border border-foreground/10 bg-background/50 px-3 py-2 text-base backdrop-blur-sm transition-all focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
-                                            value={formData.name}
-                                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label htmlFor="email" className="mb-2 block text-sm font-medium">Your Email</label>
-                                        <input
-                                            type="email"
-                                            id="email"
-                                            required
-                                            className="w-full rounded-xl border border-foreground/10 bg-background/50 px-3 py-2 text-base backdrop-blur-sm transition-all focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
-                                            value={formData.email}
-                                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                        />
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label htmlFor="subject" className="mb-2 block text-sm font-medium">Subject</label>
-                                    <input
-                                        type="text"
-                                        id="subject"
-                                        required
-                                        className="w-full rounded-xl border border-foreground/10 bg-background/50 px-3 py-2 text-base backdrop-blur-sm transition-all focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
-                                        value={formData.subject}
-                                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                                    />
-                                </div>
-
-                                <div>
-                                    <label htmlFor="message" className="mb-2 block text-sm font-medium">Message</label>
-                                    <textarea
-                                        id="message"
-                                        required
-                                        rows={6}
-                                        className="w-full resize-none rounded-xl border border-foreground/10 bg-background/50 px-3 py-2 text-base backdrop-blur-sm transition-all focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
-                                        value={formData.message}
-                                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                    />
-                                </div>
-
-                                <Button
-                                    type="submit"
-                                    size="md"
-                                    className="w-full rounded-xl text-base bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
-                                >
-                                    <Send className="mr-2 h-5 w-5" />
-                                    Send Message
-                                </Button>
-                            </form>
-                        </GlassCard>
-                    </Reveal>
-                </div>
             </div>
         </section>
     );

@@ -2,147 +2,142 @@ import { Project } from "@/types/index";
 
 export const projects: Project[] = [
     {
+        slug: "cb-indexer",
+        title: "cb-indexer — Multi-Repo Topology & AST Knowledge Graph",
+        description:
+            "Autonomous microservice topology control plane and real-time AST knowledge graph daemon compiled into a single Go binary with an embedded Next.js + Three.js 3D Galaxy explorer and 11 Model Context Protocol (MCP) tools.",
+        tags: ["Go", "MCP", "Three.js", "Next.js", "SQLite", "Docker"],
+        featured: true,
+        category: "systems",
+        githubUrl: "https://github.com/Abbilville/cb-indexer",
+        period: "2026 – Present",
+        teamSize: "Open-Source Project",
+        images: [
+            "/images/project/cb-indexer/ast-galaxy.png",
+            "/images/project/cb-indexer/dashboard.png"
+        ]
+    },
+    {
+        slug: "learning-fz",
+        title: "LearningFZ — Local-First Backend Study Wiki & Practice Lab",
+        description:
+            "Local-first backend engineering study platform featuring 12 interactive DSA visualizers (Dijkstra, A*, AVL, Heap, Trie), a Monaco coding workbench with a sandboxed local Java runner, FSRS 6.0 spaced repetition, and data-driven mock exams.",
+        tags: ["Next.js", "TypeScript", "Dexie.js", "Monaco Editor", "FSRS", "Go"],
+        featured: true,
+        category: "fullstack",
+        githubUrl: "https://github.com/Abbilville/learning-fz",
+        period: "2026 – Present",
+        teamSize: "Personal Project",
+        images: [
+            "/images/project/learning-fz/1.png",
+            "/images/project/learning-fz/2.png",
+            "/images/project/learning-fz/3.png",
+            "/images/project/learning-fz/4.png"
+        ]
+    },
+    {
+        slug: "satellite-cloud-removal-thesis",
+        title: "Deep Learning for Cloud Removal in Satellite Imagery",
+        description:
+            "Undergraduate thesis pipeline restoring cloud-obscured Landsat 8/9 multispectral imagery by benchmarking Diffusion models, GANs, and CNNs for downstream semantic segmentation and land-surface temperature estimation.",
+        tags: ["Python", "PyTorch", "Diffusion Models", "GANs", "Google Earth Engine"],
+        featured: true,
+        category: "ai",
+        githubUrl: "https://github.com/fathonidf/tugas-akhir-esempeha-jago-nge-skripsi",
+        slidesUrl: "https://www.canva.com/design/DAHL99gVVUg/YLKwkXKtrqnMggPf9ro0Ug/view?embed",
+        slideThumbnail: "/images/project/slides/thesis.png",
+        period: "Jan 2026 – Jun 2026",
+        teamSize: "Undergraduate Thesis"
+    },
+    {
         slug: "talent-pool-rencanakan",
         title: "Talent Pool Rencanakan.id",
-        description: "Digital platform connecting professionals with contractors for quick recruitment",
-        longDescription:
-            "Co-developed an innovative digital platform to connect professionals (Talents) with contractors for quick and efficient recruitment, serving as an online professional profile and job matching system. Built with a five-person team using Agile Scrum methodologies.",
-        image: "/images/projects/rencanakan.png",
-        tags: ["Spring Boot", "Java", "React", "TypeScript", "Vite", "Vue.js"],
-        features: [
-            "Talent profile management (CV, certifications, experience, rates)",
-            "Contractor search with filters",
-            "Direct WhatsApp contact integration"
-        ],
+        description:
+            "Professional talent and contractor matching platform built with Java Spring Boot, PostgreSQL, and React following SOLID principles, strict Test-Driven Development with Mockito, and production monitoring.",
+        tags: ["Spring Boot", "Java", "PostgreSQL", "React", "TypeScript", "Mockito"],
         featured: true,
         category: "fullstack",
         liveUrl: "https://rencanakanid-stg.netlify.app/",
-        period: "Feb 2025 - Jun 2025",
-        teamSize: "Group of 6",
+        period: "Feb 2025 – Jun 2025",
+        teamSize: "Team of 6",
         slidesUrl: "https://www.canva.com/design/DAGoEhRvM4w/WrOz9num55xeZ0AEdMLxYw/view?embed",
-        images: [
-            "/images/project/ppl/1.jpeg",
-            "/images/project/ppl/2.jpeg",
-        ]
+        slideThumbnail: "/images/project/slides/rencanakan.png",
+        images: ["/images/project/ppl/1.jpeg", "/images/project/ppl/2.jpeg"]
     },
     {
         slug: "esempeha-search-engine",
-        title: "ESEMPEHA Search Engine",
-        description: "Advanced information retrieval system specialized for scientific facts",
-        longDescription:
-            "Developed an advanced information retrieval system specialized for scientific facts, utilizing the BeIR/scifact dataset. Integrated AI-generated summaries using Mistral-7B LLM for concise overviews across multiple relevant documents.",
-        image: "/images/projects/esempeha.png",
-        tags: ["Django", "OpenSearch", "Sentence Transformers", "Mistral-7B LLM", "Tailwind CSS"],
-        features: [
-            "AI-generated summaries using Mistral-7B",
-            "Automatic spelling correction and suggestions",
-            "Real-time auto-completion",
-            "Responsive UI with comprehensive evaluation framework"
-        ],
+        title: "ESEMPEHA Scientific Search Engine",
+        description:
+            "Hybrid information retrieval engine over the BeIR/SciFact corpus pairing OpenSearch BM25 and Sentence Transformers vector search with Mistral-7B multi-document summaries and evaluation metrics.",
+        tags: ["Django", "OpenSearch", "Sentence Transformers", "Mistral-7B", "Tailwind CSS"],
         featured: true,
-        category: "ml",
+        category: "ai",
         githubUrl: "https://github.com/Abbilville/esempeha-se",
-        period: "Apr 2025 - May 2025",
-        teamSize: "Group of 3",
-        images: [
-            "/images/project/tbi/1.png",
-        ]
+        period: "Apr 2025 – May 2025",
+        teamSize: "Team of 3",
+        images: ["/images/project/tbi/1.png"]
     },
     {
-        slug: "cc-fraud-detection-rl",
-        title: "Credit Card Fraud Detection using RL",
-        description: "Machine learning system for fraud detection in adversarial environments",
-        longDescription:
-            "Replicated research paper for Machine & Reinforcement Learning course, focusing on credit card fraud detection. Modeled the interaction between fraudsters and detection systems as a Markov Decision Process (MDP) and simulated fraudster behavior using RL algorithms.",
-        image: "/images/projects/fraud-detection.png",
-        tags: ["Python", "Reinforcement Learning", "Monte Carlo", "SARSA", "Machine Learning"],
-        features: [
-            "Fraudster behavior simulation using RL",
-            "Monte Carlo and SARSA algorithm implementation",
-            "Robustness evaluation under dynamic threshold adjustments"
-        ],
+        slug: "knowledge-graph-recipes",
+        title: "katsuSort() — Knowledge Graph Recipe Search",
+        description:
+            "Semantic web application for international food recipe search backed by a custom Protégé RDF ontology and linked open data enrichment from Wikidata.",
+        tags: ["Protégé", "RDF Graph", "Wikidata", "Django", "Python"],
         featured: true,
-        category: "ml",
-        githubUrl: "https://github.com/Abbilville/cc-fraud-sl-rl",
-        period: "Mar 2025 - May 2025",
-        teamSize: "Group of 2",
-        slidesUrl: "https://www.canva.com/design/DAGnzJsjpPI/baKX3E25_bAiSVLlZT-wCw/view?embed"
+        category: "web",
+        liveUrl: "https://drive.google.com/drive/u/0/folders/1dCGPUaGHjijG7Hj0zoOXXAc-kslvcKIp",
+        period: "Oct 2024 – Dec 2024",
+        teamSize: "Team of 4",
+        slidesUrl: "https://www.canva.com/design/DAGYccIbmos/AkBPPxSsasdBwReQ-YolLw/view?embed",
+        slideThumbnail: "/images/project/slides/kg.png",
+        images: ["/images/project/kg/1.jpeg"]
     },
     {
         slug: "multilingual-nli",
         title: "Multilingual NLI with Transformers",
-        description: "Natural Language Inference for Indonesian-English mixed datasets",
-        longDescription:
-            "Led a group deep learning project on Natural Language Inference involving Indonesian-English mixed datasets. Fine-tuned and compared three multilingual transformer models: mBERT, XLM-RoBERTa, and DeBERTa.",
-        image: "/images/projects/nli.png",
+        description:
+            "Comparative deep learning study fine-tuning and benchmarking mBERT, XLM-RoBERTa, and DeBERTa on code-switched Indonesian–English natural language inference datasets.",
         tags: ["HuggingFace Transformers", "PyTorch", "Scikit-learn", "Python"],
-        features: [
-            "Data preprocessing and language detection",
-            "Fine-tuning of mBERT, XLM-RoBERTa, DeBERTa",
-            "Efficient batch scheduling and hyperparameter tuning"
-        ],
         featured: true,
-        category: "ml",
-        githubUrl: "https://drive.google.com/drive/u/0/folders/1PKr4KqpRAI75Jbym0w0RjgcQRjHtofES",
-        period: "Mar 2025 - Jun 2025",
-        teamSize: "Group of 3",
+        category: "ai",
+        liveUrl: "https://drive.google.com/drive/u/0/folders/1PKr4KqpRAI75Jbym0w0RjgcQRjHtofES",
+        period: "Mar 2025 – Jun 2025",
+        teamSize: "Team of 3",
         slidesUrl: "https://www.canva.com/design/DAGpr5tBgXU/YpiMRikj6n7TdknGrE14Sw/view?embed",
-        images: [
-            "/images/project/dl/1.jpeg",
-        ]
+        slideThumbnail: "/images/project/slides/nli.png",
+        images: ["/images/project/dl/1.jpeg"]
     },
     {
-        slug: "knowledge-graph-recipes",
-        title: "Knowledge Graph Based Recipe Search",
-        description: "Web application for international food recipe search with knowledge graphs",
-        longDescription:
-            "Developed a web application for international food recipe search using Knowledge Graph technology. Constructed RDF-based knowledge graph with Protege for ontology creation and enriched data from Wikidata.",
-        image: "/images/projects/recipes.png",
-        tags: ["Protege", "RDF Graph", "Wikidata", "Django", "Python"],
-        features: [
-            "Knowledge Graph with RDF format",
-            "Integration with Wikidata and archanaskitchen.com",
-            "Complex entity relationship modeling"
-        ],
+        slug: "cc-fraud-detection-rl",
+        title: "Credit Card Fraud Detection using RL",
+        description:
+            "Research reproduction modeling adversarial interactions between fraudsters and detection thresholds as a Markov Decision Process using Monte Carlo and SARSA reinforcement learning.",
+        tags: ["Python", "Reinforcement Learning", "Monte Carlo", "SARSA"],
         featured: true,
-        category: "web",
-        githubUrl: "https://drive.google.com/drive/u/0/folders/1dCGPUaGHjijG7Hj0zoOXXAc-kslvcKIp",
-        period: "Oct 2024 - Dec 2024",
-        teamSize: "Group of 4",
-        slidesUrl: "https://www.canva.com/design/DAGYccIbmos/AkBPPxSsasdBwReQ-YolLw/view?embed",
-        images: [
-            "/images/project/kg/1.jpeg",
-        ]
+        category: "ai",
+        githubUrl: "https://github.com/Abbilville/cc-fraud-sl-rl",
+        period: "Mar 2025 – May 2025",
+        teamSize: "Team of 2",
+        slidesUrl: "https://www.canva.com/design/DAGnzJsjpPI/baKX3E25_bAiSVLlZT-wCw/view?embed",
+        slideThumbnail: "/images/project/slides/fraud.png"
     },
     {
         slug: "sibansos-ux-design",
-        title: "SiBansos: UX Design Social Welfare App",
-        description: "Platform to streamline social aid distribution in Indonesia using AI and OCR",
-        longDescription:
-            "Designed the user interface of SiBansos, a platform to streamline social aid distribution in Indonesia. Conducted comprehensive user research and followed User-Centered Design approach. Selected as one of 20 national finalists out of 615 teams at GEMASTIK XVII in UX Design category.",
-        image: "/images/projects/sibansos.png",
-        tags: ["Figma", "UX Design", "UCD", "Prototyping", "Usability Testing"],
-        features: [
-            "User research (surveys, interviews, personas)",
-            "High-fidelity prototypes in Figma",
-            "SUS-based usability testing",
-            "20 national finalists out of 615 teams (GEMASTIK XVII)"
-        ],
+        title: "SiBansos — Social Welfare App (GEMASTIK XVII)",
+        description:
+            "AI- and OCR-assisted social aid distribution platform designed with User-Centered Design and validated via two rounds of SUS usability testing. Top 20 National Finalist out of 615 teams.",
+        tags: ["Figma", "UX Design", "UCD", "Prototyping", "SUS Testing"],
         featured: true,
         category: "design",
         liveUrl: "https://ristek.link/PrototypeSiBansos",
-        period: "Jan 2024 - Sep 2024",
-        teamSize: "Group of 3",
+        period: "Jan 2024 – Sep 2024",
+        teamSize: "Team of 3",
         slidesUrl: "https://www.canva.com/design/DAGN1KVjuWw/6Ail76jxo9WDywzVo7hFsg/view?embed",
+        slideThumbnail: "/images/project/slides/sibansos.png",
         images: [
             "/images/project/gemastik/1.jpeg",
             "/images/project/gemastik/2.jpeg",
             "/images/project/gemastik/3.jpeg"
         ]
-    },
+    }
 ];
-
-// Helper functions
-export const getFeaturedProjects = () => projects.filter((p) => p.featured);
-export const getProjectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
-export const getProjectsByCategory = (category: Project["category"]) => projects.filter((p) => p.category === category);

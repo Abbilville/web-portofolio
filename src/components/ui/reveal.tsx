@@ -1,32 +1,27 @@
 "use client";
 
-import { ReactNode, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { type ReactNode } from "react";
+import { motion } from "framer-motion";
 
 interface RevealProps {
     children: ReactNode;
     delay?: number;
-    direction?: "up" | "down" | "left" | "right";
+    y?: number;
     className?: string;
 }
 
-export function Reveal({ children, delay = 0, direction = "up", className }: RevealProps) {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-    const directionOffset = {
-        up: { y: 50, x: 0 },
-        down: { y: -50, x: 0 },
-        left: { y: 0, x: 50 },
-        right: { y: 0, x: -50 },
-    };
-
+export function Reveal({ children, delay = 0, y = 16, className }: RevealProps) {
     return (
         <motion.div
-            ref={ref}
-            initial={{ opacity: 0, ...directionOffset[direction] }}
-            animate={isInView ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, ...directionOffset[direction] }}
-            transition={{ duration: 0.5, delay, ease: "easeOut" }}
+            initial={{ opacity: 0.001, y }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{
+                type: "spring",
+                bounce: 0,
+                duration: 0.5,
+                delay
+            }}
             className={className}
         >
             {children}

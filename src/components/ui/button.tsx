@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { ButtonHTMLAttributes, forwardRef } from "react";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-    variant?: "primary" | "secondary" | "outline" | "ghost" | "glass" | "default";
+    variant?: "primary" | "outline" | "ghost";
     size?: "sm" | "md" | "lg";
 }
 
@@ -12,19 +12,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             <button
                 ref={ref}
                 className={cn(
-                    "rounded-button inline-flex items-center justify-center font-medium transition-all",
+                    "inline-flex items-center justify-center rounded-xl font-medium transition-colors duration-150 active:scale-[0.98]",
                     "disabled:cursor-not-allowed disabled:opacity-50",
-                    "focus-visible:ring-primary-500 focus-visible:ring-2 focus-visible:outline-none",
                     {
-                        "bg-primary text-primary-foreground hover:bg-primary/90 shadow-primary-500/30 shadow-lg": variant === "primary" || variant === "default",
-                        "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-secondary-500/30 shadow-lg": variant === "secondary",
-                        "border-2 border-foreground/20 hover:bg-accent hover:text-accent-foreground": variant === "outline",
-                        "hover:bg-accent hover:text-accent-foreground": variant === "ghost",
-                        "glass backdrop-blur-glass border border-white/20 hover:bg-white/20 dark:hover:bg-black/20": variant === "glass",
+                        "bg-foreground text-background hover:opacity-90": variant === "primary",
+                        "border border-border bg-surface text-foreground hover:border-border-strong hover:bg-surface-hover":
+                            variant === "outline",
+                        "text-muted-foreground hover:bg-muted hover:text-foreground": variant === "ghost",
 
-                        "h-9 px-4 text-sm": size === "sm",
-                        "h-11 px-6 text-base": size === "md",
-                        "h-14 px-8 text-lg": size === "lg",
+                        "h-9 px-3.5 text-sm": size === "sm",
+                        "h-10 px-4 text-sm": size === "md",
+                        "h-11 px-5 text-sm": size === "lg"
                     },
                     className
                 )}

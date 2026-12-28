@@ -1,128 +1,165 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { Download, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { Button } from "@/components/ui/button";
-import { navItems } from "@/data/personal";
+import { navItems, personalInfo } from "@/data/personal";
 
 export function Header() {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState("");
+    const [activeSection, setActiveSection] = useState("#home");
 
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
+            setScrolled(window.scrollY > 24);
 
-            // Update active section based on scroll position
-            const sections = navItems.map(item => item.href.replace("#", ""));
-            const current = sections.find(section => {
+            const sections = navItems.map((item) => item.href.replace("#", ""));
+            let current = "home";
+            for (const section of sections) {
                 const element = document.getElementById(section);
-                if (element) {
-                    const rect = element.getBoundingClientRect();
-                    return rect.top <= 100 && rect.bottom >= 100;
+                if (!element) continue;
+                const rect = element.getBoundingClientRect();
+                if (rect.top <= 140) {
+                    current = section;
                 }
-                return false;
-            });
-            if (current) setActiveSection(`#${current}`);
+            }
+            setActiveSection(`#${current}`);
         };
 
-        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-        e.preventDefault();
-        setMobileMenuOpen(false);
-        const element = document.querySelector(href);
-        if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
-        }
-    };
-
     return (
-        <header className={cn("fixed top-0 right-0 left-0 z-50 transition-all duration-300", scrolled ? "glass backdrop-blur-md shadow-lg" : "bg-transparent")}>
-            <nav className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="flex h-16 items-center justify-between md:h-20">
-                    {/* Logo */}
-                    <Link
-                        href="#home"
-                        onClick={(e) => handleClick(e, "#home")}
-                        className="flex items-center gap-2 transition-opacity hover:opacity-80"
-                    >
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 text-lg font-bold text-white">
-                            AFZ
-                        </div>
-                    </Link>
+        <header
+            className={cn(
+                "fixed top-0 right-0 left-0 z-50 transition-colors duration-200",
+                scrolled
+                    ? "border-b border-border/80 bg-background/75 backdrop-blur-xl"
+                    : "border-b border-transparent bg-transparent"
+            )}
+        >
+            <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[70] focus:rounded-lg focus:border focus:border-border focus:bg-surface focus:px-3 focus:py-2 focus:text-xs focus:font-medium"
+            >
+                Skip to content
+            </a>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden items-center gap-6 md:flex">
-                        {navItems.map((item) => (
+            <nav
+                aria-label="Primary"
+                className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8"
+            >
+                <a
+                    href="#home"
+                    className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80"
+                    translate="no"
+                >
+                    <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                    <span>Abbilhaidar FZ</span>
+                </a>
+
+                {/* Desktop Navigation with spring sliding pill */}
+                <div className="hidden items-center gap-1 md:flex">
+                    {navItems.map((item) => {
+                        const isActive = activeSection === item.href;
+                        return (
                             <a
                                 key={item.href}
                                 href={item.href}
-                                onClick={(e) => handleClick(e, item.href)}
+                                aria-current={isActive ? "page" : undefined}
                                 className={cn(
-                                    "relative text-sm font-medium transition-colors hover:text-primary-500",
-                                    activeSection === item.href ? "text-primary-500" : "text-foreground/80"
+                                    "relative rounded-lg px-3 py-1.5 text-sm transition-colors",
+                                    isActive
+                                        ? "font-medium text-foreground"
+                                        : "text-muted-foreground hover:text-foreground"
                                 )}
                             >
-                                {item.label}
-                                {activeSection === item.href && (
-                                    <span className="absolute -bottom-1 left-0 h-0.5 w-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full" />
+                                {isActive && (
+                                    <motion.span
+                                        layoutId="activeNavPill"
+                                        transition={{ type: "spring", bounce: 0.15, duration: 0.35 }}
+                                        className="absolute inset-0 -z-10 rounded-lg border border-border bg-surface"
+                                    />
                                 )}
+                                {item.label}
                             </a>
-                        ))}
-                        <a
-                            href="/Resume_Abbilhaidar Farras Zulfikar.pdf"
-                            download
-                            className="rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-2 text-sm font-medium text-white transition-all hover:scale-105 hover:shadow-lg hover:shadow-blue-500/30"
-                        >
-                            Resume
-                        </a>
-                        <ThemeToggle />
-                    </div>
+                        );
+                    })}
 
-                    {/* Mobile Menu Button */}
-                    <div className="flex items-center gap-2 md:hidden">
+                    <div className="mx-2 h-4 w-px bg-border" aria-hidden="true" />
+
+                    <a
+                        href={personalInfo.resumeUrl}
+                        download="CV_Abbilhaidar_Farras_Zulfikar.pdf"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-foreground px-3.5 text-xs font-medium text-background transition-transform hover:opacity-90 active:scale-[0.97]"
+                    >
+                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Resume</span>
+                    </a>
+
+                    <div className="ml-1.5">
                         <ThemeToggle />
-                        <Button variant="ghost" size="sm" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="w-9 px-0">
-                            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                        </Button>
                     </div>
                 </div>
 
-                {/* Mobile Menu */}
-                {mobileMenuOpen && (
-                    <div className="animate-slide-down border-t border-foreground/5 py-4 md:hidden">
-                        <div className="flex flex-col gap-3">
-                            {navItems.map((item) => (
+                {/* Mobile Menu Actions */}
+                <div className="flex items-center gap-2 md:hidden">
+                    <ThemeToggle />
+                    <button
+                        type="button"
+                        onClick={() => setMobileMenuOpen((prev) => !prev)}
+                        aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={mobileMenuOpen}
+                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-foreground"
+                    >
+                        {mobileMenuOpen ? (
+                            <X className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                            <Menu className="h-4 w-4" aria-hidden="true" />
+                        )}
+                    </button>
+                </div>
+            </nav>
+
+            {/* Mobile Dropdown */}
+            {mobileMenuOpen && (
+                <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-xl md:hidden">
+                    <div className="flex flex-col gap-1">
+                        {navItems.map((item) => {
+                            const isActive = activeSection === item.href;
+                            return (
                                 <a
                                     key={item.href}
                                     href={item.href}
-                                    onClick={(e) => handleClick(e, item.href)}
+                                    onClick={() => setMobileMenuOpen(false)}
                                     className={cn(
-                                        "rounded-lg px-4 py-2 text-sm font-medium transition-all hover:bg-primary-500/10",
-                                        activeSection === item.href ? "bg-primary-500/10 text-primary-500" : "text-foreground/80"
+                                        "rounded-lg px-3 py-2 text-sm transition-colors",
+                                        isActive
+                                            ? "bg-muted font-medium text-foreground"
+                                            : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                                     )}
                                 >
                                     {item.label}
                                 </a>
-                            ))}
-                            <a
-                                href="/Resume_Abbilhaidar Farras Zulfikar.pdf"
-                                download
-                                className="rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-2 text-center text-sm font-medium text-white"
-                            >
-                                Download Resume
-                            </a>
-                        </div>
+                            );
+                        })}
+                        <a
+                            href={personalInfo.resumeUrl}
+                            download="CV_Abbilhaidar_Farras_Zulfikar.pdf"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="mt-2 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-foreground px-4 text-sm font-medium text-background"
+                        >
+                            <Download className="h-4 w-4" aria-hidden="true" />
+                            <span>Download Resume</span>
+                        </a>
                     </div>
-                )}
-            </nav>
+                </div>
+            )}
         </header>
     );
 }

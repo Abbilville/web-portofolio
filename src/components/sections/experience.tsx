@@ -3,288 +3,226 @@
 import { useState } from "react";
 import Image from "next/image";
 import { experiences } from "@/data/experience";
-import { GlassCard } from "@/components/ui/glass-card";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
-import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import { LightboxModal, type LightboxItem } from "@/components/ui/lightbox-modal";
+import { ChevronDown, ChevronUp, ExternalLink, Play } from "lucide-react";
 
 export function Experience() {
-    const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+    const [showCourses, setShowCourses] = useState(false);
+    const [lightbox, setLightbox] = useState<{
+        title: string;
+        items: LightboxItem[];
+        index: number;
+    } | null>(null);
 
-    const toggleExpand = (index: number) => {
-        setExpandedIndex(expandedIndex === index ? null : index);
+    const openMedia = (company: string, images: string[], index: number) => {
+        setLightbox({
+            title: company,
+            items: images.map((src, i) => ({
+                src,
+                alt: `${company} media ${i + 1}`,
+                caption: `${company} — Documentation ${i + 1}`
+            })),
+            index
+        });
     };
 
     return (
-        <section id="experience" className="py-24 bg-muted/30">
-            <div className="container mx-auto max-w-6xl px-6 lg:px-12">
+        <section id="experience" className="border-t border-border/60 py-20 sm:py-24">
+            <div className="mx-auto max-w-6xl px-6 lg:px-8">
                 <Reveal>
-                    <div className="mb-16 text-center">
-                        <h2 className="mb-4 text-4xl font-bold md:text-5xl">
-                            Work <span className="gradient-text">Experience</span>
+                    <div className="mb-12 max-w-2xl">
+                        <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                            Experience
                         </h2>
-                        <div className="mx-auto h-1 w-24 rounded-full bg-gradient-to-r from-blue-500 to-purple-600"></div>
-                        <p className="mx-auto mt-3 max-w-2xl text-lg text-muted-foreground md:text-xl">
-                            My professional journey and key contributions
+                        <p className="mt-2.5 text-base text-muted-foreground">
+                            Engineering internships across backend infrastructure, AI workflows, and computer science instruction.
                         </p>
                     </div>
                 </Reveal>
 
-                <div className="relative">
-                    {/* Center vertical timeline */}
-                    <div className="absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-gradient-to-b from-blue-500 via-purple-600 to-blue-500 hidden lg:block" />
+                {/* Clean left-aligned vertical timeline with inline visual previews */}
+                <div className="relative space-y-6 before:absolute before:top-4 before:bottom-4 before:left-[7px] before:hidden before:w-px before:bg-border md:pl-8 md:before:block">
+                    {experiences.map((exp, index) => (
+                        <Reveal key={`${exp.company}-${exp.startDate}`} delay={Math.min(index * 0.04, 0.16)}>
+                            <div className="relative">
+                                {/* Timeline Node */}
+                                <span
+                                    aria-hidden="true"
+                                    className={`absolute top-7 -left-8 hidden h-[15px] w-[15px] rounded-full border-2 border-background md:block ${
+                                        exp.current
+                                            ? "bg-accent shadow-[0_0_12px_var(--accent)]"
+                                            : "bg-border-strong"
+                                    }`}
+                                />
 
-                    <div className="space-y-16">
-                        {experiences.map((exp, index) => {
-                            const isLeft = index % 2 === 0;
-
-                            return (
-                                <Reveal key={index} delay={0.1 * (index + 1)}>
-                                    <div className={`relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12 items-center`}>
-                                        <div className="absolute left-1/2 top-1/2 z-10 hidden h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-background bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg shadow-blue-500/50 lg:block" />
-
-                                        {isLeft ? (
-                                            <>
-                                                {/* Card on left */}
-                                                <div className="lg:text-right">
-                                                    <GlassCard className="transition-all duration-300 hover:scale-105">
-                                                        <div className="lg:text-right">
-                                                            <h3 className="mb-2 text-2xl font-bold">{exp.position}</h3>
-                                                            <p className="mb-2 text-xl font-semibold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
-                                                                {exp.company}
-                                                            </p>
-                                                        </div>
-
-                                                        <div className="mb-4 space-y-2 lg:text-right">
-                                                            {exp.description.slice(0, 2).map((desc, i) => (
-                                                                <p key={i} className="text-base text-muted-foreground leading-relaxed">
-                                                                    {desc}
-                                                                </p>
-                                                            ))}
-                                                        </div>
-
-                                                        <div className="flex flex-row flex-wrap gap-3 lg:justify-end">
-                                                            {exp.certificateUrl && (
-                                                                <a
-                                                                    href={exp.certificateUrl}
-                                                                    target="_blank"
-                                                                    rel="noopener noreferrer"
-                                                                    className="inline-flex items-center gap-2 text-sm font-medium text-primary-500 hover:underline"
-                                                                >
-                                                                    <ExternalLink className="h-4 w-4" />
-                                                                    {exp.certificateLabel || "View Certificate"}
-                                                                </a>
-                                                            )}
-
-                                                            {exp.images && exp.images.length > 0 && (
-                                                                <button
-                                                                    onClick={() => toggleExpand(index)}
-                                                                    className="inline-flex items-center gap-2 text-sm font-medium text-blue-500 hover:text-blue-600 transition-colors"
-                                                                >
-                                                                    {expandedIndex === index ? (
-                                                                        <>
-                                                                            <ChevronUp className="h-4 w-4" />
-                                                                            Hide Photos ({exp.images.length})
-                                                                        </>
-                                                                    ) : (
-                                                                        <>
-                                                                            <ChevronDown className="h-4 w-4" />
-                                                                            View Photos ({exp.images.length})
-                                                                        </>
-                                                                    )}
-                                                                </button>
-                                                            )}
-                                                        </div>
-
-                                                        {/* Expandable Image Gallery */}
-                                                        {exp.images && exp.images.length > 0 && (
-                                                            <div
-                                                                className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                                                                    expandedIndex === index ? "max-h-[400px] mt-4" : "max-h-0"
-                                                                }`}
-                                                            >
-                                                                <div className="rounded-xl overflow-hidden">
-                                                                    <Swiper
-                                                                        modules={[Navigation, Pagination]}
-                                                                        navigation
-                                                                        pagination={{ clickable: true }}
-                                                                        spaceBetween={10}
-                                                                        slidesPerView={1}
-                                                                        className="experience-gallery"
-                                                                    >
-                                                                        {exp.images.map((img, imgIndex) => {
-                                                                            const isVideo = img.match(/\.(mp4|webm|mov)$/i);
-                                                                            return (
-                                                                                <SwiperSlide key={imgIndex}>
-                                                                                    <div className="relative w-full h-80 bg-muted rounded-lg overflow-hidden flex items-center justify-center">
-                                                                                        {isVideo ? (
-                                                                                            <video
-                                                                                                src={img}
-                                                                                                className="h-full w-full object-contain"
-                                                                                                autoPlay
-                                                                                                loop
-                                                                                                muted
-                                                                                                playsInline
-                                                                                            />
-                                                                                        ) : (
-                                                                                            <Image
-                                                                                                src={img}
-                                                                                                alt={`${exp.company} - Photo ${imgIndex + 1}`}
-                                                                                                fill
-                                                                                                className="object-contain"
-                                                                                            />
-                                                                                        )}
-                                                                                    </div>
-                                                                                </SwiperSlide>
-                                                                            );
-                                                                        })}
-                                                                    </Swiper>
-                                                                </div>
-                                                            </div>
-                                                        )}
-                                                    </GlassCard>
-                                                </div>
-
-                                                {/* Date on right */}
-                                                <div className="hidden lg:block">
-                                                    <div className="inline-flex rounded-xl bg-gradient-to-r from-blue-500/10 to-purple-600/10 px-4 py-2 backdrop-blur-sm">
-                                                        <span className="font-mono text-sm font-semibold">
-                                                            {exp.startDate} - {exp.current ? "Present" : exp.endDate}
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </>
-                                        ) : (
-                                            <>
-                                                {/* Date on left */}
-                                                <div className="hidden lg:block lg:text-right">
-                                                    <div className="inline-flex rounded-xl bg-gradient-to-r from-blue-500/10 to-purple-600/10 px-4 py-2 backdrop-blur-sm">
-                                                        <span className="font-mono text-sm font-semibold">
-                                                            {exp.startDate} - {exp.current ? "Present" : exp.endDate}
-                                                        </span>
-                                                    </div>
-                                                </div>
-
-                                                {/* Card on right */}
-                                                <div>
-                                                    <GlassCard className="transition-all duration-300 hover:scale-105">
-                                                        <div>
-                                                            <h3 className="mb-2 text-2xl font-bold">{exp.position}</h3>
-                                                            <p className="mb-2 text-xl font-semibold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
-                                                                {exp.company}
-                                                            </p>
-                                                        </div>
-
-                                                        <div className="mb-4 space-y-2">
-                                                            {exp.description.slice(0, 2).map((desc, i) => (
-                                                                <p key={i} className="text-base text-muted-foreground leading-relaxed">
-                                                                    {desc}
-                                                                </p>
-                                                            ))}
-                                                        </div>
-
-                                                        <div className="flex flex-row flex-wrap gap-3">
-                                                            {exp.certificateUrl && (
-                                                                <a
-                                                                    href={exp.certificateUrl}
-                                                                    target="_blank"
-                                                                    rel="noopener noreferrer"
-                                                                    className="inline-flex items-center gap-2 text-sm font-medium text-primary-500 hover:underline"
-                                                                >
-                                                                    <ExternalLink className="h-4 w-4" />
-                                                                    {exp.certificateLabel || "View Certificate"}
-                                                                </a>
-                                                            )}
-
-                                                            {exp.images && exp.images.length > 0 && (
-                                                                <button
-                                                                    onClick={() => toggleExpand(index)}
-                                                                    className="inline-flex items-center gap-2 text-sm font-medium text-blue-500 hover:text-blue-600 transition-colors"
-                                                                >
-                                                                    {expandedIndex === index ? (
-                                                                        <>
-                                                                            <ChevronUp className="h-4 w-4" />
-                                                                            Hide Photos ({exp.images.length})
-                                                                        </>
-                                                                    ) : (
-                                                                        <>
-                                                                            <ChevronDown className="h-4 w-4" />
-                                                                            View Photos ({exp.images.length})
-                                                                        </>
-                                                                    )}
-                                                                </button>
-                                                            )}
-                                                        </div>
-
-                                                        {/* Expandable Image Gallery */}
-                                                        {exp.images && exp.images.length > 0 && (
-                                                            <div
-                                                                className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                                                                    expandedIndex === index ? "max-h-[400px] mt-4" : "max-h-0"
-                                                                }`}
-                                                            >
-                                                                <div className="rounded-xl overflow-hidden">
-                                                                    <Swiper
-                                                                        modules={[Navigation, Pagination]}
-                                                                        navigation
-                                                                        pagination={{ clickable: true }}
-                                                                        spaceBetween={10}
-                                                                        slidesPerView={1}
-                                                                        className="experience-gallery"
-                                                                    >
-                                                                        {exp.images.map((img, imgIndex) => {
-                                                                            const isVideo = img.match(/\.(mp4|webm|mov)$/i);
-                                                                            return (
-                                                                                <SwiperSlide key={imgIndex}>
-                                                                                    <div className="relative w-full h-80 bg-muted rounded-lg overflow-hidden flex items-center justify-center">
-                                                                                        {isVideo ? (
-                                                                                            <video
-                                                                                                src={img}
-                                                                                                className="h-full w-full object-contain"
-                                                                                                autoPlay
-                                                                                                loop
-                                                                                                muted
-                                                                                                playsInline
-                                                                                            />
-                                                                                        ) : (
-                                                                                            <Image
-                                                                                                src={img}
-                                                                                                alt={`${exp.company} - Photo ${imgIndex + 1}`}
-                                                                                                fill
-                                                                                                className="object-contain"
-                                                                                            />
-                                                                                        )}
-                                                                                    </div>
-                                                                                </SwiperSlide>
-                                                                            );
-                                                                        })}
-                                                                    </Swiper>
-                                                                </div>
-                                                            </div>
-                                                        )}
-                                                    </GlassCard>
-                                                </div>
-                                            </>
-                                        )}
-
-                                        <div className="lg:hidden">
-                                            <div className="inline-flex rounded-xl bg-gradient-to-r from-blue-500/10 to-purple-600/10 px-3 py-1.5 backdrop-blur-sm">
-                                                <span className="font-mono text-xs font-semibold">
-                                                    {exp.startDate} - {exp.current ? "Present" : exp.endDate}
-                                                </span>
+                                <SpotlightCard>
+                                    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                                        <div>
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <h3 className="text-lg font-semibold text-foreground sm:text-xl">
+                                                    {exp.position}
+                                                </h3>
+                                                {exp.current && <Badge variant="accent">Current</Badge>}
                                             </div>
+                                            <p className="mt-0.5 text-sm font-medium text-foreground/85">
+                                                {exp.company}
+                                                {exp.companyContext && (
+                                                    <span className="font-normal text-muted-foreground">
+                                                        {" "}· {exp.companyContext}
+                                                    </span>
+                                                )}
+                                            </p>
+                                        </div>
+
+                                        <div className="shrink-0 text-left sm:text-right">
+                                            <p className="font-mono text-xs font-medium text-foreground tabular-nums">
+                                                {exp.startDate} – {exp.endDate}
+                                            </p>
+                                            {exp.location && (
+                                                <p className="mt-0.5 text-xs text-muted-foreground">
+                                                    {exp.location}
+                                                </p>
+                                            )}
                                         </div>
                                     </div>
-                                </Reveal>
-                            );
-                        })}
-                    </div>
+
+                                    {/* Full bullet points */}
+                                    <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                                        {exp.description.map((desc, i) => (
+                                            <li key={i} className="flex items-start gap-2.5">
+                                                <span
+                                                    aria-hidden="true"
+                                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70"
+                                                />
+                                                <span>{desc}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    {/* Optional 10-course expandable syllabus for Teaching Assistant */}
+                                    {exp.courses && exp.courses.length > 0 && (
+                                        <div className="mt-4">
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowCourses((prev) => !prev)}
+                                                aria-expanded={showCourses}
+                                                className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline"
+                                            >
+                                                <span>
+                                                    {showCourses
+                                                        ? "Hide 10 taught courses"
+                                                        : "View all 10 taught courses"}
+                                                </span>
+                                                {showCourses ? (
+                                                    <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                                                ) : (
+                                                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                                )}
+                                            </button>
+
+                                            {showCourses && (
+                                                <ol className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 rounded-xl border border-border bg-background/70 p-4 text-xs text-muted-foreground sm:grid-cols-2">
+                                                    {exp.courses.map((course, cIdx) => (
+                                                        <li key={course} className="tabular-nums">
+                                                            <span className="mr-2 font-mono text-muted-foreground/70">
+                                                                {String(cIdx + 1).padStart(2, "0")}.
+                                                            </span>
+                                                            <span className="text-foreground/90">{course}</span>
+                                                        </li>
+                                                    ))}
+                                                </ol>
+                                            )}
+                                        </div>
+                                    )}
+
+                                    {/* Inline Visual Photo/Video Thumbnails (visible immediately!) */}
+                                    {exp.images && exp.images.length > 0 && (
+                                        <div className="mt-5">
+                                            <div className="flex flex-wrap gap-2.5">
+                                                {exp.images.map((mediaSrc, mIdx) => {
+                                                    const isVideo = /\.(mp4|webm|mov)$/i.test(mediaSrc);
+                                                    return (
+                                                        <button
+                                                            key={mediaSrc}
+                                                            type="button"
+                                                            onClick={() =>
+                                                                openMedia(exp.company, exp.images!, mIdx)
+                                                            }
+                                                            aria-label={`Open ${exp.company} media ${mIdx + 1}`}
+                                                            className="group/thumb relative h-16 w-24 overflow-hidden rounded-xl border border-border bg-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent sm:h-[72px] sm:w-28"
+                                                        >
+                                                            {isVideo ? (
+                                                                <>
+                                                                    <video
+                                                                        src={mediaSrc}
+                                                                        muted
+                                                                        playsInline
+                                                                        preload="metadata"
+                                                                        className="h-full w-full object-cover opacity-85 transition-transform duration-300 group-hover/thumb:scale-105"
+                                                                    />
+                                                                    <span className="absolute inset-0 flex items-center justify-center bg-black/30">
+                                                                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm">
+                                                                            <Play className="h-3.5 w-3.5 fill-current ml-0.5" aria-hidden="true" />
+                                                                        </span>
+                                                                    </span>
+                                                                </>
+                                                            ) : (
+                                                                <Image
+                                                                    src={mediaSrc}
+                                                                    alt={`${exp.company} photo ${mIdx + 1}`}
+                                                                    fill
+                                                                    sizes="112px"
+                                                                    className="object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+                                                                />
+                                                            )}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {/* Footer: Tech Stack & Certificate */}
+                                    <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-4">
+                                        {exp.techStack && exp.techStack.length > 0 && (
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {exp.techStack.map((tech) => (
+                                                    <Badge key={tech} translate="no">
+                                                        {tech}
+                                                    </Badge>
+                                                ))}
+                                            </div>
+                                        )}
+
+                                        {exp.certificateUrl && (
+                                            <a
+                                                href={exp.certificateUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-accent hover:underline"
+                                            >
+                                                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                                <span>{exp.certificateLabel || "Certificate"}</span>
+                                            </a>
+                                        )}
+                                    </div>
+                                </SpotlightCard>
+                            </div>
+                        </Reveal>
+                    ))}
                 </div>
             </div>
+
+            <LightboxModal
+                open={Boolean(lightbox)}
+                title={lightbox?.title ?? ""}
+                items={lightbox?.items ?? []}
+                initialIndex={lightbox?.index ?? 0}
+                onClose={() => setLightbox(null)}
+            />
         </section>
     );
 }

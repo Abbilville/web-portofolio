@@ -1,9 +1,9 @@
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
-import { Education } from "@/components/sections/education";
 import { Experience } from "@/components/sections/experience";
+import { Project } from "@/components/sections/project";
 import { Skills } from "@/components/sections/skills";
-import { Project } from "@/src/components/sections/project";
+import { Education } from "@/components/sections/education";
 import { Contact } from "@/components/sections/contact";
 
 export default function HomePage() {
@@ -11,12 +11,11 @@ export default function HomePage() {
         <>
             <Hero />
             <About />
-            <Education />
-            <Skills />
             <Experience />
             <Project />
+            <Skills />
+            <Education />
             <Contact />
         </>
     );
 }
-

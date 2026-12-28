@@ -3,35 +3,36 @@ export interface Project {
     title: string;
     description: string;
     longDescription?: string;
-    image: string;
+    image?: string;
     images?: string[];
     slidesUrl?: string;
+    slideThumbnail?: string;
     pdfUrl?: string;
     tags: string[];
     features?: string[];
     liveUrl?: string;
     githubUrl?: string;
     featured?: boolean;
-    category?: "web" | "mobile" | "fullstack" | "ml" | "design" | "other";
+    category: "systems" | "ai" | "fullstack" | "web" | "design";
     period?: string;
     teamSize?: string;
 }
 
 export interface Skill {
     name: string;
-    icon?: string;
-    category: "backend" | "frontend" | "database" | "tools" | "cloud" | "ml" | "design" | "other";
-    level?: "beginner" | "intermediate" | "advanced" | "expert";
+    category: "backend" | "frontend" | "database" | "ml" | "cloud" | "tools";
 }
 
 export interface Experience {
     company: string;
+    companyContext?: string;
     position: string;
     location?: string;
     startDate: string;
     endDate?: string;
     description: string[];
     techStack?: string[];
+    courses?: string[];
     current?: boolean;
     certificateUrl?: string;
     certificateLabel?: string;
@@ -40,15 +41,40 @@ export interface Experience {
 
 export interface Education {
     institution: string;
+    logo: string;
     degree: string;
-    field?: string;
     location?: string;
     startDate: string;
     endDate?: string;
     gpa?: string;
     transcriptUrl?: string;
+    thesis?: {
+        title: string;
+        repoUrl?: string;
+        slidesUrl?: string;
+        description: string;
+        technologies: string[];
+    };
     coursework?: string[];
     current?: boolean;
+}
+
+export interface OrganizationExperience {
+    organization: string;
+    position: string;
+    startDate: string;
+    endDate?: string;
+    summary: string;
+}
+
+export interface Award {
+    title: string;
+    event: string;
+    issuer: string;
+    date: string;
+    description: string;
+    prototypeUrl?: string;
+    slidesUrl?: string;
 }
 
 export interface NavItem {
@@ -59,7 +85,7 @@ export interface NavItem {
 export interface SocialLink {
     name: string;
     url: string;
-    icon?: string;
+    icon: "Github" | "Linkedin" | "Medium" | "Instagram" | "Mail";
 }
 
 export interface PersonalInfo {
@@ -70,13 +96,6 @@ export interface PersonalInfo {
     email: string;
     phone: string;
     summary: string;
-}
-
-export interface OrganizationExperience {
-    organization: string;
-    position: string;
-    startDate: string;
-    endDate?: string;
-    description: string[];
-    current?: boolean;
+    about: string;
+    resumeUrl: string;
 }
